@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="10개의 시각적 강의와 직접 해 보는 실험, 연습 문제로 디지털 트윈을 위한 컴퓨터 그래픽스를 배워 보세요.">
+  <title>Graphics Lab · 픽셀에서 디지털 트윈까지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173e35'/%3E%3Cpath d='M32 12 49 22v20L32 52 15 42V22Z M15 22l17 10 17-10 M32 32v20' fill='none' stroke='%23c3ee8d' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+:root{--bg:#f8f9f3;--paper:#fffef9;--ink:#193d34;--text:#334c43;--muted:#6a7b71;--line:#dfe5d9;--green:#1f5542;--lime:#d7edb1;--soft:#edf2e4;--gold:#d5ab5c;--radius:14px;font-family:'DM Sans',system-ui,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none}*{box-sizing:border-box}body{margin:0;font-size:15px;line-height:1.6}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}a:hover{color:#327456}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d9a93e;outline-offset:4px}svg{flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(36px,4vw,62px);font-weight:650}h2{font-size:28px;font-weight:650}h3{font-size:19px;font-weight:650}p{line-height:1.75}.skip-link{position:fixed;top:-70px;left:20px;background:var(--green);color:white;padding:12px;z-index:99}.skip-link:focus{top:10px}.sidebar{width:257px;height:100vh;position:fixed;top:0;left:0;background:#f1f4ea;border-right:1px solid var(--line);padding:33px 21px 22px;display:flex;flex-direction:column;overflow-y:auto;z-index:30}.brand{display:flex;align-items:flex-start;gap:9px;color:var(--ink);margin:0 13px 43px;font:750 25px/1 'Manrope',sans-serif;letter-spacing:-1px}.brand svg{margin-top:0}.brand-light{font-weight:400}.brand small{display:block;font:600 8px/1.4 'DM Sans',sans-serif;letter-spacing:2px;margin-top:8px}.course-label,.tiny-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;line-height:1.5}.course-label{color:#7b8a78;margin:0 13px 17px}.side-link{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:600;border-radius:7px;padding:11px 12px;margin-bottom:4px}.side-link.active{background:#e0e9d5;color:var(--ink)}.side-link>span:last-child:not(:first-child){margin-left:auto;font-size:10px;color:var(--muted)}.lesson-nav{margin:17px 0 20px}.lesson-link{display:flex;gap:12px;align-items:center;font-size:12px;line-height:1.3;border-radius:8px;padding:10px 11px;min-height:43px;color:#6c7d70}.lesson-link:hover{background:#e7eddf}.lesson-link.active{color:var(--green);background:#e2ead8;font-weight:700}.lesson-number{font-size:10px;display:grid;place-items:center;width:23px;height:23px;border:1px solid #d4dfcd;border-radius:50%;flex:none;background:#f6f8f1;color:#82917d}.lesson-number.done,.path-number.done{background:var(--green);color:#fff;border-color:var(--green)}.sidebar-bottom{margin-top:auto;padding-top:15px}.source-link{font-size:10px;font-weight:400}.sidebar-progress{border-top:1px solid var(--line);margin:16px 12px 0;padding-top:17px}.sidebar-progress>span{font-size:11px;display:flex;justify-content:space-between}.sidebar-progress b{color:var(--green);font-weight:500}.track{height:5px;margin:10px 0 6px;background:#dfe7d8;border-radius:3px;overflow:hidden}.track>div{height:100%;background:#608d47}.sidebar-progress small{font-size:9px;color:#8a9684}.page-shell{margin-left:257px}.topbar{height:79px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 45px;gap:22px}.breadcrumb{font-size:9px;letter-spacing:1.6px;color:#80907f;flex:1}.breadcrumb>span{margin:0 14px;color:#b2bdab}.breadcrumb b{font-weight:400;color:var(--text);font-size:11px;letter-spacing:0}.glossary-shortcut{font-size:11px;display:flex;gap:7px;align-items:center}.level-tag{font-size:10px;background:#e9efdf;border-radius:6px;padding:5px 10px;color:#526c49}.menu-button{display:none}.icon-button{background:none;border:0;color:var(--green);padding:5px}#main{max-width:1370px;padding:45px 47px 64px;margin:auto;outline:none}.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:18px;align-items:center;margin:0 0 34px}.hero-copy{padding:12px 0 8px}.eyebrow{color:#66805c;display:flex;gap:8px;align-items:center}.status-dot,.live-mark{height:6px;width:6px;border-radius:50%;background:#6b964c;display:inline-block}.hero h1{margin:20px 0 22px;line-height:1.09;font-size:clamp(39px,4.1vw,63px);letter-spacing:-.055em}.hero h1 em{font-weight:500;font-style:normal;color:#6c8857}.hero p{font-size:15px;max-width:335px;color:var(--muted);margin-bottom:25px}.button{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:13px 20px;border:1px solid transparent;border-radius:7px;font-size:12px;font-weight:600;line-height:1.4;min-height:45px;transition:background .15s,transform .15s}.button:hover{transform:translateY(-1px)}.button.primary{color:#fffef3;background:var(--green)}.button.primary:hover{background:#173f32}.button.secondary{background:var(--paper);border-color:var(--line);color:var(--text)}.hero-meta{display:flex;flex-wrap:wrap;gap:13px;margin-top:20px;font-size:9px;color:#7a8973}.hero-meta span+span:before{content:'·';margin-right:13px}.hero-art{border:1px solid #d9e3ce;border-radius:16px;overflow:hidden;background:#e8eddc;box-shadow:0 12px 38px #243f2410;transform:rotate(-1.1deg)}.factory-scene{width:100%;display:block}.art-caption{display:flex;align-items:center;gap:7px;font-size:8px;letter-spacing:1px;border-top:1px solid #cfdbc6;padding:13px 17px;color:#5c7656}.art-caption>span:last-child{margin-left:auto;letter-spacing:0;color:#8a9880}.intro-strip{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin-bottom:45px}.intro-icon{width:44px;height:44px;display:grid;place-items:center;background:#edf2df;border-radius:10px;color:#6b8b4f;flex:none}.intro-strip p{font-size:12px;margin:0;color:var(--muted);line-height:1.7}.intro-strip b{font-weight:550;color:var(--ink)}.time-estimate{margin-left:auto;white-space:nowrap;font-size:17px;font-family:'Manrope',sans-serif;font-weight:600;color:var(--ink);text-align:right}.time-estimate>span{display:block;font:10px 'DM Sans',sans-serif;color:var(--muted);margin-top:4px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-heading h2{margin:9px 0 0;font-size:25px}.subtle{color:var(--muted);font-size:10px}.path-layout{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:28px}.unit-label{font-size:9px;font-weight:600;letter-spacing:1.3px;color:#8d9a82;background:#eff3e7;padding:8px 12px;margin-top:17px;border-radius:4px}.unit-label:first-child{margin-top:0}.path-row{display:flex;align-items:center;gap:16px;padding:19px 10px;border-bottom:1px solid var(--line);transition:background .15s}.path-row:hover{background:#eff4e7}.path-number{font:500 12px 'Manrope',sans-serif;flex:none;color:#7d9571;background:#edf2e5;border:1px solid #dce6d2;width:34px;height:34px;display:grid;place-items:center;border-radius:9px}.path-row>div{flex:1}.path-row h3{font-size:15px;letter-spacing:-.02em;margin:0 0 4px}.path-row p{font-size:10px;line-height:1.6;margin:0;color:var(--muted);max-width:420px}.path-time{font-size:10px;color:#84917b;white-space:nowrap}.path-row>svg{color:#90a27d}.why-card{background:#e8efdb;border:1px solid #dce5cf;padding:26px 23px;border-radius:12px}.tiny-label{color:#7b8e6b;display:block;font-size:9px}.why-card h3{font-size:23px;margin:13px 0 20px;line-height:1.3}.why-card p,.challenge-card p{font-size:12px;color:#6a7d5d;line-height:1.8}.why-card>a,.challenge-card>a{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:10px;font-weight:600}.layer-stack{height:134px;padding:8px 12px;margin:5px 0 18px;display:flex;flex-direction:column;gap:0;align-items:center}.layer-stack>span{background:#eff7de;border:1px solid #afc697;box-shadow:0 8px 0 #cadcb7;padding:12px 9px;width:100%;text-align:center;font-size:8px;letter-spacing:1px;transform:skewY(-7deg);color:#6b8854;margin-bottom:6px}.layer-stack>span:nth-child(2){background:#dcebbf}.layer-stack>span:nth-child(3){background:#c9dda8}.challenge-card{border:1px solid var(--line);border-radius:12px;padding:25px 23px;margin-top:18px}.challenge-card h3{font-size:20px;margin:11px 0}.challenge-glyph{display:inline-flex;margin:0 0 17px;color:#a68843;background:#f4edd9;border:1px solid #e7ddbb;border-radius:50%;padding:9px}.footer{margin:0 47px;padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8d9984;font-size:9px}.footer span span{padding:0 8px}.back-link{font-size:11px;color:#6b8160;display:inline-block;margin-bottom:27px}.lesson-heading{max-width:850px}.lesson-heading h1{font-size:42px;margin:13px 0 15px}.lesson-heading>p{font-size:16px;color:var(--muted);max-width:760px;margin-bottom:30px}.lesson-heading .eyebrow>span{color:#a5b29a}.step-nav{display:flex;border-bottom:1px solid var(--line);margin:5px 0 35px;gap:30px}.step-nav a{font-size:12px;display:flex;gap:8px;align-items:center;padding:15px 0;border-bottom:3px solid transparent;color:#839078}.step-nav a.current{border-color:var(--green);color:var(--ink);font-weight:600}.step-nav a>span{font-size:10px;border:1px solid #d2ddc6;width:21px;height:21px;display:grid;place-items:center;border-radius:50%}.step-nav .current>span{background:var(--green);color:white;border-color:var(--green)}.reading-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:42px}.objectives{background:#eef3e4;border:1px solid #e0e8d3;border-radius:10px;padding:21px 24px;margin-bottom:33px}.objectives ul{list-style:none;margin:12px 0 0;padding:0}.objectives li{display:flex;gap:10px;font-size:12px;align-items:baseline;margin:9px 0;color:#536e43}.objectives li svg{align-self:flex-start;margin-top:3px}.explanation{display:flex;gap:17px;margin:0 0 28px}.section-index{font-size:10px;color:#8ea17c;line-height:2.8}.explanation h2{font-size:23px;margin:0 0 13px;letter-spacing:-.025em}.explanation p{font-size:14px;line-height:1.85;margin:0;white-space:pre-line}.twin-note{border-radius:12px;padding:24px;background:var(--green);color:#e4edda}.twin-note .tiny-label{color:#b5d393;display:flex;align-items:center;gap:7px}.twin-note p{font-size:13px;margin:16px 0 0;line-height:1.8}.terms-card{padding:25px 0;border-bottom:1px solid var(--line)}.term-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.term-chips a{font-size:10px;padding:5px 9px;border:1px solid #d9e3ce;border-radius:5px;color:#607e4f;background:#f0f5e6}.source-mini{padding-top:24px}.source-mini>a{display:block;font-size:11px;color:#779363;margin-top:12px;line-height:1.5}.misconception{border-left:3px solid #ddbc6b;background:#f7f0dc;padding:18px 21px;margin:30px 0;font-size:13px;border-radius:0 8px 8px 0}.misconception b{color:#846b38}.misconception p{margin:6px 0 0;color:#80714d;font-size:12px}.experiment-header{display:flex;align-items:center;justify-content:space-between;gap:20px}.experiment-header h2{font-size:25px;margin:8px 0 20px}.lab-tag{font-size:10px;background:#e8eedb;color:#6f8659;border-radius:20px;padding:7px 12px}.prediction{display:flex;gap:13px;padding:17px 22px;border:1px solid #e2dfcc;background:#f5f0e0;border-radius:10px;margin:0 0 20px;color:#8f793d}.prediction p{font-size:12px;margin:0;color:#786d4e}.prediction b{display:block;margin-bottom:3px;color:#7c6833}.prediction>span{padding-top:3px}.lab-mount{border-radius:15px;overflow:hidden;box-shadow:0 9px 35px #1c39260c}.lab-reflect{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:25px;padding:22px 0;border-top:1px solid var(--line)}.lab-reflect b{font-size:13px}.lab-reflect p{font-size:12px;color:var(--muted);max-width:500px;margin:5px 0 0}.lab-reflect .button{flex-shrink:0}.quiz-card{max-width:760px;background:var(--paper);border:1px solid var(--line);padding:32px 38px;border-radius:15px;margin:0 auto}.quiz-topline{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}.question-progress{display:flex;gap:6px;margin:16px 0 29px}.question-progress span{height:4px;background:#e8edde;flex:1;border-radius:5px}.question-progress .filled{background:#80a663}.quiz-card h2{font-size:25px;line-height:1.45;margin-bottom:25px}.quiz-options{display:grid;gap:10px}.quiz-option{display:flex;gap:14px;align-items:center;padding:15px 17px;background:#fbfcf6;border:1px solid #dee5d5;border-radius:8px;font-size:13px;cursor:pointer}.quiz-option input{position:absolute;opacity:0;width:1px;height:1px}.quiz-option:has(input:focus-visible){outline:3px solid #cfa845;outline-offset:2px}.quiz-option:hover{background:#eef4e4}.quiz-option.selected{border-color:#467552;background:#e9f1df}.option-letter{width:26px;height:26px;border:1px solid #d1ddc6;display:grid;place-items:center;border-radius:6px;font-size:11px;color:#789167;flex:none}.selected .option-letter{background:var(--green);color:#fff;border-color:var(--green)}.quiz-actions{display:flex;align-items:center;gap:22px;margin-top:24px}.quiz-actions>a{font-size:11px;color:var(--muted)}.quiz-footnote{font-size:10px;color:#9aa38f;margin:20px 0 0}.feedback{padding:19px 21px;border-radius:8px;margin-top:20px;font-size:13px}.feedback p{font-size:12px;margin:6px 0 0;line-height:1.8}.feedback span{font-size:11px;display:block;margin-top:7px}.feedback.correct{background:#e4efda;color:#45663a;border:1px solid #cbdcbb}.feedback.retry{background:#fbefd8;color:#826c39;border:1px solid #e7d6ad}.completion{max-width:760px;margin:0 auto;text-align:center;padding:35px 30px;background:#eef3e4;border:1px solid #dce6d0;border-radius:15px}.completion-icon{width:65px;height:65px;display:grid;place-items:center;background:#d6e6bf;border-radius:50%;margin:0 auto 23px;color:var(--green)}.completion .eyebrow{justify-content:center}.completion h2{margin:15px 0;font-size:30px}.completion>p{font-size:14px;color:#6a805b;max-width:490px;margin:0 auto 25px}.completion-actions{display:flex;justify-content:center;gap:12px}.mastery-recap{text-align:left;border-top:1px solid #d5e2c6;margin-top:30px;padding-top:15px}.mastery-recap details{padding:12px 0;font-size:12px}.mastery-recap summary{cursor:pointer;color:#516d42}.mastery-recap p{margin:13px 0;color:var(--muted)}.page-heading{max-width:800px;margin-bottom:34px}.page-heading h1{font-size:43px;line-height:1.2;margin:15px 0 20px}.page-heading>p{font-size:15px;color:var(--muted);max-width:650px}.glossary-search{display:flex;align-items:center;gap:14px;border:1px solid #cbd9bc;background:var(--paper);padding:15px 20px;border-radius:10px;color:#74935e}.glossary-search input{border:0;background:none;outline:none!important;width:100%;color:var(--ink);font-size:14px}.glossary-search:focus-within{outline:3px solid #cfaa4a;outline-offset:3px}.glossary-search>span{white-space:nowrap;font-size:11px;color:#889879}.glossary-count{font-size:11px;color:#8a997d;margin:20px 0 15px}.glossary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.definition{border:1px solid var(--line);border-radius:10px;padding:24px 26px;background:#fcfdf7;display:flex;flex-direction:column}.definition h2{font-size:21px;margin-bottom:12px}.definition p{font-size:13px;color:#6b7b62;margin-bottom:18px}.definition a{font-size:10px;color:#65834e;display:flex;gap:8px;align-items:center;margin-top:auto}.empty-state{padding:30px}.study-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;padding:25px;background:#edf3e2;border:1px solid #dfe8d2;border-radius:12px;margin:30px 0}.study-tips b{font-size:12px;color:#526d40}.study-tips p{font-size:12px;margin:8px 0 0;color:#7c8b6d}.source-list{border-top:1px solid var(--line);margin:30px 0}.source-list>a{display:flex;align-items:center;justify-content:space-between;padding:18px 6px;border-bottom:1px solid var(--line);gap:20px}.source-list b{font-size:13px;font-weight:550}.source-list small{display:block;color:#92a084;font-size:10px;margin-top:4px}.scope-note{max-width:800px;padding-top:20px}.scope-note h2{font-size:24px}.scope-note p{font-size:13px;color:var(--muted)}.text-button{background:none;border:0;color:#7c8f68;font-size:11px;padding:10px 0;text-decoration:underline}.capstone-context{border:1px solid #d9e3cc;background:#edf3e2;padding:23px;border-radius:12px;margin-bottom:28px;display:grid;grid-template-columns:220px 1fr;gap:17px;align-items:center}.asset-chip{display:flex;gap:12px;align-items:center;font-size:10px;font-weight:700;color:#68894e}.asset-chip small{display:block;font-size:9px;font-weight:400;color:#8a9b7a;margin-top:5px}.capstone-context p{font-size:12px;color:#748969;margin:0}.capstone-context>b{grid-column:1/-1;font-size:11px;color:#648248;padding-top:15px;border-top:1px solid #d6e2c7}.cap-question{padding:29px 31px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:20px}.cap-question h2{font-size:21px;line-height:1.5;margin:14px 0 20px}.cap-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cap-option{display:flex;align-items:center;gap:14px;text-align:left;background:#f8faf2;border:1px solid #dce5d0;padding:15px 18px;border-radius:8px;color:#6b8357;font-size:11px}.cap-option span{font-size:12px;color:var(--text)}.cap-option:hover{background:#edf3e2}.cap-option.right{background:#dfedd0;border-color:#83a661}#cap-finish:empty{display:none}
+@media(min-width:1550px){.hero h1{font-size:68px}#main{padding-top:58px}.hero p{font-size:17px}.path-row p{font-size:12px}.path-row h3{font-size:17px}}
+@media(max-width:1190px){.sidebar{width:224px;padding-left:14px;padding-right:14px}.page-shell{margin-left:224px}#main{padding:32px 30px 50px}.topbar{padding:0 30px}.hero h1{font-size:43px}.hero{gap:12px}.hero-meta{gap:8px;font-size:8px}.hero-meta span+span:before{margin-right:8px}.path-layout{grid-template-columns:minmax(0,1fr) 220px;gap:20px}.reading-layout{gap:25px;grid-template-columns:minmax(0,1fr) 215px}.path-row{gap:11px}.path-row p{font-size:10px}.why-card,.challenge-card{padding:22px 18px}.lesson-link{font-size:11px}.footer{margin:0 30px}.hero .eyebrow{font-size:8px;letter-spacing:1px}.lesson-heading h1{font-size:38px}.lesson-heading .eyebrow{font-size:9px;letter-spacing:1px}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.hero-copy{max-width:none}.hero h1{font-size:55px}.hero h1 br:last-of-type{display:none}.hero p{max-width:440px}.hero-art{margin-top:18px;max-width:560px;transform:none}.path-layout{grid-template-columns:1fr}.path-aside{display:grid;grid-template-columns:1fr 1fr;gap:17px}.challenge-card{margin-top:0}.reading-layout{grid-template-columns:1fr}.reading-aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}.terms-card{padding:18px 0}.source-mini{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:15px}.source-mini .tiny-label{width:100%}.source-mini>a{margin:0}.intro-strip{gap:12px}.intro-strip p{font-size:11px}.lab-reflect{align-items:flex-start;flex-direction:column}.glossary-grid{grid-template-columns:1fr}.cap-options{grid-template-columns:1fr}.quiz-card{padding:25px}.step-nav{gap:19px}.step-nav a{font-size:11px}.breadcrumb{font-size:8px;letter-spacing:1px}.breadcrumb>span{margin:0 8px}.level-tag{display:none}.topbar{gap:15px}.hero-meta{font-size:10px}.time-estimate{font-size:15px}}
+@media(max-width:750px){.sidebar{transform:translateX(-100%);width:260px;box-shadow:12px 0 35px #1b3e2620;transition:transform .2s;padding-top:25px}.sidebar.open{transform:translateX(0);top:65px;height:calc(100vh - 65px)}.sidebar .brand{margin-bottom:25px}.page-shell{margin-left:0}.menu-button{display:block}.topbar{height:65px;padding:0 20px;position:sticky;top:0;background:#f8f9f3f5;backdrop-filter:blur(10px);z-index:40}.breadcrumb{font-size:8px}.breadcrumb b{font-size:10px}.glossary-shortcut{margin-left:auto}.glossary-shortcut span{display:none}#main{padding:27px 24px 40px}.hero h1{font-size:55px}.hero h1 br:last-of-type{display:block}.hero p{font-size:15px}.hero .eyebrow{font-size:9px}.hero-art{max-width:none}.intro-strip{margin-bottom:30px;padding:20px 0}.time-estimate{display:none}.intro-strip p{font-size:11px}.section-heading{align-items:start;flex-direction:column;gap:10px}.section-heading h2{font-size:25px}.path-row p{font-size:11px}.path-row h3{font-size:15px}.path-row{padding:19px 2px}.path-number{width:31px;height:31px}.path-time{font-size:9px}.path-aside{margin-top:9px}.footer{margin:0 24px;gap:15px;font-size:8px}.footer>span:last-child{display:none}.lesson-heading h1,.page-heading h1{font-size:35px}.lesson-heading>p{font-size:14px}.lesson-heading .eyebrow{font-size:8px;flex-wrap:wrap}.step-nav{gap:0;justify-content:space-between}.step-nav a{font-size:10px;gap:6px;padding:13px 2px}.step-nav a>span{width:18px;height:18px;font-size:9px}.reading-aside{grid-template-columns:1fr}.reading-aside .terms-card{padding:5px 0 19px}.experiment-header h2{font-size:24px}.lab-tag{display:none}.prediction{padding:15px}.prediction p{font-size:11px}.quiz-card{padding:24px 20px}.quiz-card h2{font-size:22px}.quiz-topline{font-size:10px}.quiz-topline .eyebrow{font-size:9px}.quiz-option{padding:13px 12px;font-size:12px;gap:11px}.quiz-actions{gap:14px}.quiz-actions .button{padding:12px 16px}.quiz-actions>a{font-size:10px}.completion{padding:29px 20px}.completion h2{font-size:27px}.completion-actions{flex-wrap:wrap}.glossary-search{padding:14px;gap:10px}.glossary-search input{font-size:12px}.glossary-search>span{display:none}.study-tips{grid-template-columns:1fr;gap:18px}.capstone-context{grid-template-columns:1fr}.cap-question{padding:23px 20px}.cap-question h2{font-size:19px}.explanation{gap:12px}.explanation h2{font-size:23px}.explanation p{font-size:14px}.objectives{padding:20px}.source-mini{padding:0}.back-link{margin-bottom:22px}}
+@media(max-width:420px){#main{padding-left:18px;padding-right:18px}.hero h1{font-size:46px}.hero-meta{font-size:8px;gap:7px}.path-aside{grid-template-columns:1fr}.path-row{gap:10px}.path-row>svg{display:none}.path-time{font-size:8px}.breadcrumb{letter-spacing:.4px}.breadcrumb>span{margin:0 5px}.topbar{padding:0 15px;gap:10px}.glossary-shortcut{display:none}.step-nav a{font-size:9px;gap:5px}.step-nav{gap:6px}.lesson-heading h1{font-size:32px}.button{font-size:11px}.footer{margin:0 18px}.lab-reflect .button{width:100%}}
+.language-button{flex-shrink:0;background:#fffef9;border:1px solid #adc399;color:var(--green);border-radius:7px;font-size:11px;font-weight:650;padding:7px 12px;min-height:34px;white-space:nowrap}.language-button:hover{background:#e6efda}.breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{line-height:1.4;letter-spacing:-.04em}html[lang=ko] .hero h1{font-size:clamp(32px,3.8vw,55px);line-height:1.25}html[lang=ko] .eyebrow,html[lang=ko] .tiny-label,html[lang=ko] .course-label{letter-spacing:.035em}html[lang=ko] .hero-meta{gap:10px}html[lang=ko] .lesson-link{line-height:1.5}html[lang=ko] .lab-control{line-height:1.5}html[lang=ko] .hero-copy>p{max-width:370px}html[lang=ko] .path-row p{line-height:1.75}html[lang=ko] .layer-stack>span{font-size:9px;letter-spacing:.02em}html[lang=ko] .topbar{gap:14px}html[lang=ko] .level-tag{display:none}@media(max-width:750px){.topbar{gap:12px}.language-button{padding:6px 10px}html[lang=ko] .hero h1{font-size:43px}html[lang=ko] .hero .eyebrow{font-size:9px}.breadcrumb{font-size:0}.breadcrumb>span{display:none}.breadcrumb b{font-size:11px}html[lang=ko] .step-nav{gap:8px}html[lang=ko] .step-nav a{font-size:11px}html[lang=ko] .art-caption{font-size:8px;letter-spacing:0}}@media(max-width:420px){html[lang=ko] .hero h1{font-size:37px}html[lang=ko] .hero-meta{font-size:9px;gap:7px}html[lang=ko] .hero-meta span+span:before{margin-right:7px}.topbar{gap:8px}html[lang=ko] .topbar{gap:8px}.language-button{font-size:10px;min-height:32px}html[lang=ko] .art-caption{padding:12px 10px;gap:5px}html[lang=ko] .art-caption>span:last-child{font-size:7px}}
+.brand{font-size:23px;white-space:nowrap}
+.layer-stack{height:auto;padding-bottom:20px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <div id="app"></div>
+  <noscript>이 대화형 강의를 이용하려면 JavaScript를 활성화해 주세요. 회원 가입은 필요하지 않습니다. <span lang="en">This interactive course needs JavaScript enabled. No sign-up is required.</span></noscript>
+  <script type="module">
+const languageStorageKey = 'graphics-lab-language-v1';
+let selectedLanguage = 'ko';
+try {
+  const storedLanguage = localStorage.getItem(languageStorageKey);
+  if (storedLanguage === 'ko' || storedLanguage === 'en') selectedLanguage = storedLanguage;
+} catch {}
+function getLanguage() { return selectedLanguage; }
+function setLanguage(value) {
+  selectedLanguage = value === 'ko' ? 'ko' : 'en';
+  try { localStorage.setItem(languageStorageKey, selectedLanguage); } catch {}
+}
+function tr(en, ko) { return selectedLanguage === 'ko' ? ko : en; }
+
+// Original learning material. Source links are supporting references and further reading.
+const sources = [
+  {id:'pipeline',title:'Khronos · Rendering pipeline overview',url:'https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview'},
+  {id:'fragments',title:'Khronos · Fragments and fragment shaders',url:'https://wikis.khronos.org/opengl/Fragment_Shader'},
+  {id:'mesh',title:'Blender Manual · Mesh structure',url:'https://docs.blender.org/manual/en/5.4/modeling/meshes/structure.html'},
+  {id:'transforms',title:'MDN · Model, view, and projection',url:'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection'},
+  {id:'gltf',title:'Khronos · glTF 2.0 specification',url:'https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html'},
+  {id:'pbr',title:'Khronos · Physically based rendering in glTF',url:'https://www.khronos.org/gltf/pbr'},
+  {id:'color',title:'Three.js · Color management',url:'https://threejs.org/manual/pages/color-management.html'},
+  {id:'path',title:'pbrt · Path tracing',url:'https://www.pbr-book.org/3ed-2018/Light_Transport_I_Surface_Reflection/Path_Tracing'},
+  {id:'drawcalls',title:'Unity · Optimizing draw calls',url:'https://docs.unity.cn/Manual/optimizing-draw-calls.html'},
+  {id:'culling',title:'Unity · Occlusion culling',url:'https://docs.unity.com/en-us/engine/6000.3/manual/cameras/occlusion-culling/occlusion-culling'},
+  {id:'usd',title:'OpenUSD · Introduction to USD',url:'https://openusd.org/release/intro.html'},
+  {id:'ifc',title:'buildingSMART · Industry Foundation Classes',url:'https://technical.buildingsmart.org/standards/ifc/'},
+  {id:'tiles',title:'OGC · 3D Tiles standard',url:'https://www.ogc.org/standards/3DTiles/'},
+  {id:'crs',title:'OGC · Referencing by coordinates',url:'https://docs.ogc.org/as/18-005r4/18-005r4.html'},
+  {id:'twins',title:'Microsoft Learn · Digital twins and connected 3D views',url:'https://learn.microsoft.com/en-us/azure/digital-twins/overview'}
+];
+
+const lessons = [
+  {
+    id:'pipeline',title:'From a scene to a screen',kicker:'01 · THE BIG PICTURE',minutes:7,
+    summary:'Understand what a renderer actually does, and where graphics sits inside a digital twin.',
+    objectives:['Separate a 3D scene from its rendered image','Follow the main stages of a graphics pipeline','Distinguish visualization from simulation'],
+    sections:[
+      {heading:'A scene is a recipe',body:'Imagine photographing a tiny factory. You need objects, surface finishes, lights, and a camera. A digital scene describes those ingredients with numbers. Geometry describes shape; materials describe surface appearance; transforms place objects; lights and cameras determine how we see them. A renderer uses this scene to calculate an image. The same scene can produce many images simply by moving the camera.'},
+      {heading:'A frame is one finished image',body:'An interactive viewer repeats the job: update the scene, decide what is visible, project shapes onto the image, calculate their appearance, then display a frame. Many viewers use rasterization to turn projected triangles into image samples. The GPU, or graphics processing unit, performs large amounts of this parallel work. The CPU coordinates application logic, data updates, and rendering commands.'},
+      {heading:'The three layers of a twin',body:'Think of a pump in three layers. Its visual model tells you where it is and what it looks like. Its semantic model says it is pump P-104, connected to a particular pipe. Its state data says its temperature is 68 °C at a recorded time. A simulation might predict tomorrow’s temperature. These layers can be connected, but a beautiful picture alone does not supply identity, fresh measurements, or a validated prediction.'},
+      {heading:'Rendering and simulation answer different questions',body:'Rendering asks, “What image would this scene produce?” A physical simulation asks, for example, “How will this fluid flow?” Simulation results can become graphics: temperature may control color, and a robot’s computed joint angles may control its pose. The visual update can be smooth even when measurements arrive once per minute. Never infer the data refresh rate from how smoothly the camera moves.'}
+    ],
+    terms:['Scene','Rendering','Frame','GPU','CPU','Digital twin','Simulation'],
+    twinConnection:'An operator can inspect a simple pump model reliably if its identity and state are correct. Photorealism is a separate requirement, useful when appearance supports the task.',
+    misconception:'A 3D model is not automatically a digital twin. Graphics is one possible interface to connected models and data.',
+    labIntro:'Step through the scene-to-screen pipeline. Rotate the model, then compare its projected shape with the coarse pixel image.',
+    quiz:[
+      {question:'The camera moves smoothly, but a pump value is still from 20 minutes ago. What should you conclude?',options:['The pump measurement is live because the view is smooth','Rendering and data updates run on different schedules','The camera is simulating the pump','The model needs more triangles'],answer:1,explanation:'Frame updates and telemetry updates are independent. Check the measurement timestamp and freshness policy, not the animation smoothness.'},
+      {question:'You rotate the camera around a stationary valve. Which description is best?',options:['The valve’s physical state changed','The material became a new geometry','The renderer produced a new view of the same scene','The sensor measured a new angle'],answer:2,explanation:'Changing the viewpoint changes the image without requiring the valve itself or its real-world state to change.'}
+    ],sourceIds:['pipeline','twins']
+  },
+  {
+    id:'geometry',title:'The shapes underneath',kicker:'02 · GEOMETRY',minutes:8,
+    summary:'Meet vertices, triangles, normals, and the tradeoff between shape detail and cost.',
+    objectives:['Read a mesh as connected vertices and faces','Explain why normals affect shading','Recognize CAD tessellation and scan data'],
+    sections:[
+      {heading:'Start with points, connect a surface',body:'A vertex is a position in space, often with extra data such as a normal or texture coordinate. An edge connects vertices. A face fills a boundary; real-time graphics commonly renders triangular faces. A mesh is the collection of these connected parts. A box has eight geometric corners and can be covered by twelve triangles. A file may store more than eight vertex records because hard normals or texture seams require separate attributes at a shared corner.'},
+      {heading:'Topology is the pattern of connections',body:'Geometry tells us where vertices are; topology tells us which are connected. Two meshes may look alike but have different connections, holes, or overlapping faces. More triangles can improve a curved silhouette, but they do not fix bad dimensions or missing components. Wireframe mode exposes the edges so you can inspect how a surface has been built.'},
+      {heading:'Normals tell light which way a surface faces',body:'A geometric normal points perpendicular to a surface. Renderers also use shading normals, often interpolated across a triangle, to make lighting look smooth. Smooth shading can make a coarse curved surface appear round inside its outline. It cannot make the outline rounder. A flipped normal or reversed face orientation can cause unexpected lighting or make one side disappear when back faces are culled.'},
+      {heading:'CAD, meshes, and scans',body:'CAD often describes precise curves and surfaces. Tessellation approximates those surfaces with triangles for display; the chosen tolerance affects detail and size. BIM adds building-related meaning such as walls, systems, and properties. A point cloud contains sampled 3D points, often from a scanner, and does not inherently contain connected faces. A voxel is a cell in a 3D grid, useful for volumes such as occupancy or density. These are different representations, not different quality levels of the same file.'}
+    ],
+    terms:['Vertex','Edge','Face','Triangle','Mesh','Topology','Normal','Wireframe','Tessellation','CAD','BIM','Point cloud','Voxel'],
+    twinConnection:'Use detailed geometry where it supports a decision, such as inspecting clearances. A distant pump in a site overview rarely needs every bolt modeled.',
+    misconception:'Smooth shading changes lighting directions. It does not add geometry or improve the silhouette.',
+    labIntro:'Compare the silhouette and wireframe as you increase mesh detail. Decide where extra triangles become difficult to notice.',
+    quiz:[
+      {question:'A pipe looks smoothly shaded, but its outer outline is visibly hexagonal. What most directly improves the outline?',options:['Increase geometric segments around the pipe','Increase the sensor sampling rate','Rename its material','Change its semantic ID'],answer:0,explanation:'The silhouette is determined by geometry. Smoother normals or textures can change shading but cannot add missing outline detail.'},
+      {question:'A laser scan gives millions of positions, but no connected faces. What is the most direct name for this representation?',options:['A UV map','A point cloud','A scene graph','A shadow map'],answer:1,explanation:'A point cloud stores spatial samples. Creating a connected surface from them requires a separate reconstruction or meshing step.'}
+    ],sourceIds:['mesh','gltf']
+  },
+  {
+    id:'coordinates',title:'Where things belong',kicker:'03 · COORDINATES & TRANSFORMS',minutes:9,
+    summary:'Make sense of positions, rotations, coordinate spaces, units, and scene hierarchies.',
+    objectives:['Distinguish a point from a vector','Follow local coordinates into world coordinates','Diagnose common alignment and unit errors'],
+    sections:[
+      {heading:'A position needs a frame of reference',body:'A point describes a location, such as (2, 1, 0). A vector describes a direction and magnitude, such as a displacement of two meters to the right. The numbers need context: which origin, which axes, and which units? Local coordinates belong to an object’s own frame. World coordinates describe positions in a shared scene frame. A wheel can stay at the same local position on a cart while its world position changes as the cart moves.'},
+      {heading:'Translation, rotation, and scale',body:'Translation moves an object, rotation turns it, and scale changes its size. A transform combines these operations, commonly using a matrix. Order matters. Move a point right and then rotate around the world origin: it travels around that origin. Rotate first and then move right: it ends somewhere else. For ordinary affine transforms, a point is affected by translation but a direction vector is not.'},
+      {heading:'Parents carry their children',body:'A scene graph organizes objects into a hierarchy. A sensor attached to a robot arm inherits its parent’s transform. Its world transform combines its local transform with all its ancestors. This is why moving a robot base can move the complete assembly while the joint structure remains intact. A display hierarchy need not match the operational relationship graph: “mounted on” and “supplies power to” express different relationships.'},
+      {heading:'Check conventions before blaming the renderer',body:'A meter imported as a millimeter creates a 1,000-fold scale error. Different tools can use different up axes and left- or right-handed coordinate systems. Confirm units, axis conventions, rotation order, and origins during conversion. For site or city data, record the coordinate reference system (CRS), including its datum and units. Merely swapping X and Y is not a general solution for combining geographic datasets.'}
+    ],
+    terms:['Point','Vector','Local space','World space','Transform','Matrix','Translation','Rotation','Scale','Scene graph','Handedness','Coordinate reference system (CRS)'],
+    twinConnection:'A sensor marker must be transformed into the same spatial frame as its equipment. Otherwise an accurate measurement can appear on the wrong machine.',
+    misconception:'The same three numbers can describe different physical positions when their units or coordinate frames differ.',
+    labIntro:'Translate and rotate the parent machine. Predict how the attached sensor’s world coordinates will change while its local coordinates stay fixed.',
+    quiz:[
+      {question:'A one-meter part arrives 1,000 times too large. Which check should come first?',options:['Shadow softness','Meter-versus-millimeter unit conversion','Texture resolution','The display’s refresh rate'],answer:1,explanation:'A factor of 1,000 strongly suggests a meter/millimeter mismatch. Check declared units and import conversion before editing geometry.'},
+      {question:'A sensor is a child of a moving robot arm. Its local transform stays unchanged. Does its world position stay unchanged?',options:['Always, because its local values are fixed','Only if it has a texture','No; the parent transform can move it in world space','Yes, because child objects ignore their parents'],answer:2,explanation:'The world transform includes the parent chain. A fixed mounting position follows the moving arm.'}
+    ],sourceIds:['transforms','gltf','crs']
+  },
+  {
+    id:'cameras',title:'A 3D world on a 2D screen',kicker:'04 · CAMERAS & PROJECTION',minutes:8,
+    summary:'Explore perspective, orthographic views, field of view, and clipping.',
+    objectives:['Compare perspective and orthographic projection','Explain field of view without changing object size','Trace local, world, view, clip, and screen spaces'],
+    sections:[
+      {heading:'The camera chooses a viewpoint',body:'A virtual camera has a position and orientation, just like a camera placed in a room. The view transform expresses the scene relative to that camera. Projection then maps camera-relative geometry toward an image. Moving a camera closer is different from changing its field of view: both can enlarge a subject on screen, but they change spatial relationships differently.'},
+      {heading:'Perspective creates depth through size',body:'In perspective projection, equally sized objects appear smaller when farther from the camera. Parallel lines may converge toward vanishing points. Field of view (FOV) is the angle of the visible region. At the same camera position, a wider FOV fits more of the scene and makes a centered object appear smaller. Aspect ratio describes image width divided by height.'},
+      {heading:'Orthographic projection is useful for comparison',body:'In an orthographic view, distance from the camera does not change an object’s projected scale. Parallel lines remain parallel. This is useful for plans and aligned engineering views. It still loses one dimension: an edge angled away from the image plane can appear shorter. Accurate measurements should use model coordinates and units, rather than an uncalibrated screenshot.'},
+      {heading:'Spaces and clipping',body:'A common route is local → world → view → clip → normalized device coordinates → screen. The projection matrix produces clip coordinates; perspective division leads to normalized coordinates; a viewport maps them to pixels. The view frustum is the camera’s visible volume. Near and far clipping planes limit its depth. Geometry outside the volume is clipped. If the camera gets too close and a surface vanishes, check the near plane before assuming the model is broken.'}
+    ],
+    terms:['Camera','View space','Projection','Perspective','Orthographic','Field of view (FOV)','Aspect ratio','Frustum','Clipping plane','Clip space','Screen space'],
+    twinConnection:'Use perspective for spatial exploration and orthographic views for aligned layouts. Keep measurement tools tied to actual model coordinates.',
+    misconception:'Zooming with field of view is not the same operation as moving the camera. Neither changes the object’s actual dimensions.',
+    labIntro:'Switch between perspective and orthographic views, then move an object farther away. Predict when its apparent size will change.',
+    quiz:[
+      {question:'Two identical boxes are at different depths. Which projection keeps their projected size equal when they have the same orientation?',options:['Perspective','Orthographic','A normal map','A depth buffer'],answer:1,explanation:'Orthographic projection has no distance-based scaling. The boxes still need the same orientation for their projected shapes to match.'},
+      {question:'You widen the FOV without moving the camera. What happens to a centered object?',options:['Its physical size increases','It generally appears smaller as more of the scene fits','Its local coordinates change','Its number of triangles doubles'],answer:1,explanation:'A wider viewing angle includes more surroundings in the same image area. The geometry itself stays unchanged.'}
+    ],sourceIds:['transforms','gltf']
+  },
+  {
+    id:'rasterization',title:'How triangles become pixels',kicker:'05 · THE RENDERING PIPELINE',minutes:9,
+    summary:'Follow visibility and shading from projected triangles to the final image.',
+    objectives:['Describe rasterization and fragment shading','Explain what a depth buffer does','Compare rasterization, ray tracing, and path tracing'],
+    sections:[
+      {heading:'Rasterization finds covered samples',body:'After transformation and clipping, a triangle covers part of the image. Rasterization determines which image samples it covers and interpolates attributes across it. It generates fragments: candidates that may contribute to pixels. A pixel is an element of the final image; it is not exactly the same as a fragment. Several overlapping triangles can generate fragments for one pixel, and multisampling can consider several coverage samples within it.'},
+      {heading:'Shaders calculate appearance',body:'A shader is a program executed by the graphics system. A vertex shader commonly transforms vertex positions and passes attributes onward. A fragment shader, also often called a pixel shader, computes values such as color for fragments. It may read textures and combine material properties with lighting. Later tests and blending determine whether and how a fragment contributes to the output.'},
+      {heading:'Depth answers “which surface is in front?”',body:'For opaque geometry, a depth buffer stores depth information for image samples. A depth test compares a new fragment with stored depth so nearer surfaces can hide farther ones, regardless of submission order. Transparent surfaces need additional handling; ordinary opaque depth testing alone does not solve their blending order. Nearly coincident surfaces can flicker because depth precision is limited, a problem called z-fighting.'},
+      {heading:'Other ways to find light and visibility',body:'Ray tracing tests rays against scene geometry and can be used for camera visibility, shadows, or reflections. Path tracing estimates light transport by sampling paths with multiple interactions, including indirect light. More samples usually reduce random noise at extra computation cost. Many real-time engines combine rasterization with ray-traced effects. Anti-aliasing addresses jagged edges and other sampling artifacts; it does not add accurate geometry to the original model.'}
+    ],
+    terms:['Rasterization','Pixel','Fragment','Shader','Vertex shader','Fragment shader','Depth buffer','Z-fighting','Ray tracing','Path tracing','Anti-aliasing'],
+    twinConnection:'If a wall hides a pump, the depth test is behaving correctly. Inspection features such as section planes or transparency deliberately change what the viewer reveals.',
+    misconception:'Ray tracing is a family of ray/geometry techniques. It is not a synonym for a fully path-traced image or guaranteed physical accuracy.',
+    labIntro:'Observe how the triangle covers a coarse pixel grid. Increase the grid resolution and compare the edge.',
+    quiz:[
+      {question:'An opaque pump should be hidden behind an opaque wall. Which mechanism primarily decides which surface appears at an image sample?',options:['The file name','The depth test','The sensor timestamp','The UV seam'],answer:1,explanation:'The depth test uses depth values to resolve nearer and farther opaque surfaces. File order is not the correct visibility rule.'},
+      {question:'A noisy path-traced image becomes cleaner after more samples. What improved?',options:['The accuracy of the sensor measurements','The precision of the CAD dimensions','The statistical estimate of light transport','The freshness of the twin data'],answer:2,explanation:'Additional samples usually reduce sampling noise in the rendering estimate. They cannot validate unrelated geometry or telemetry.'}
+    ],sourceIds:['pipeline','fragments','path']
+  },
+  {
+    id:'materials',title:'Why metal looks like metal',kicker:'06 · MATERIALS & TEXTURES',minutes:9,
+    summary:'Learn UVs, texture maps, PBR, roughness, metallic response, and color handling.',
+    objectives:['Separate geometry, materials, and textures','Predict the effects of roughness and metalness','Explain why a normal map does not change shape'],
+    sections:[
+      {heading:'Geometry is the shape; material is the response',body:'The same sphere can look like painted plastic, brushed metal, or rubber. A material defines how its surface interacts with light. A texture is sampled data, often an image, that varies a property across the surface. UV coordinates act like addresses on that image. Think of unfolding a carton to print its label; seams appear where the surface is cut for this mapping.'},
+      {heading:'Read the common PBR controls',body:'Physically based rendering (PBR) uses material models informed by physical light behavior. In a metallic-roughness workflow, base color supplies diffuse color for nonmetals and influences reflected color for metals. Roughness describes microscopic surface variation: lower roughness produces sharper reflections; higher roughness spreads them. Metalness distinguishes metallic from dielectric response. It is not a generic “shininess” control: smooth plastic can also have strong highlights.'},
+      {heading:'Different maps store different things',body:'A base-color map varies color. A roughness map varies surface response. A normal map perturbs the shading direction, making grooves or bumps appear under lighting without moving mesh vertices. It does not change the silhouette or create true clearance. A displacement technique can change geometry or the represented surface, depending on the renderer. Texture resolution is independent of mesh resolution: a sharp label does not make a curved pipe less faceted.'},
+      {heading:'Color needs a consistent pipeline',body:'Color images commonly use an sRGB encoding. Lighting calculations generally use linear values, so a renderer converts color inputs into its working space and converts the output for display. Data maps such as roughness and normals are not treated as ordinary color images. Tone mapping fits a wider range of rendered light values into a display range. Incorrect color handling can change an entire scene’s appearance; raising light intensity is not a reliable repair.'}
+    ],
+    terms:['Material','Texture','UV coordinates','PBR','Base color','Roughness','Metalness','Normal map','Displacement','sRGB','Linear color','Tone mapping'],
+    twinConnection:'A polished metal appearance can help identify equipment, but an alarm overlay is a data encoding. Give it a clear legend and do not let realistic lighting obscure its meaning.',
+    misconception:'A normal map can suggest a dent, but cannot establish the dent’s depth or its effect on mechanical clearance.',
+    labIntro:'Compare roughness and metalness. Predict which control changes reflection sharpness and which changes material response.',
+    quiz:[
+      {question:'You need the silhouette of a damaged pipe to show a real dent. Which change is necessary?',options:['Use only a normal map','Change the geometry or a suitable displacement representation','Increase the base color brightness','Rename the UV coordinates'],answer:1,explanation:'A normal map changes shading directions. A dent that affects the outline must be represented in the shape or a technique that actually displaces the represented surface.'},
+      {question:'A plastic coating should be very smooth with a sharp highlight. Which choice is most appropriate?',options:['High metalness solely because it is shiny','Low metalness and low roughness','High roughness to sharpen reflections','Remove all lighting'],answer:1,explanation:'Smooth nonmetal surfaces can have sharp reflections. Metalness describes material type; roughness describes reflection spread.'}
+    ],sourceIds:['pbr','color','gltf']
+  },
+  {
+    id:'lighting',title:'Light gives shape meaning',kicker:'07 · LIGHT & SHADOW',minutes:8,
+    summary:'See how light direction, shadowing, and reflected light make a scene readable.',
+    objectives:['Explain the role of surface orientation in brightness','Distinguish direct from indirect light','Separate visualization lighting from engineering analysis'],
+    sections:[
+      {heading:'The angle matters',body:'A surface facing a light receives light differently from one tilted away. For a simple diffuse model, brightness follows the alignment between the surface normal and light direction, clamped so a light behind the surface contributes no direct diffuse light. This is why a gray object can reveal its shape without a color texture. It is also why incorrect normals can make a sound mesh look broken.'},
+      {heading:'Direct and indirect illumination',body:'Direct illumination reaches a surface from a light source. Indirect illumination arrives after interacting with other surfaces, such as sunlight bouncing from a floor onto a wall. Global illumination is the broad problem of accounting for interactions throughout a scene. Environment maps can represent light arriving from the surrounding world. An ambient brightness term is a useful simplification but is not a full calculation of reflected light.'},
+      {heading:'A shadow is a visibility question',body:'A surface can face a light and still be in shadow if another object blocks the light. Shadow maps estimate this using depth rendered from the light’s viewpoint. Ray-traced shadows test visibility along rays. Soft shadows occur when an extended light is only partly blocked. Resolution limits, sampling, and numerical offsets can produce shadow artifacts; a dark patch is not automatically a physical defect.'},
+      {heading:'Choose light for the purpose',body:'Baked lighting precomputes some illumination for a particular scene configuration, reducing work at runtime. Dynamic lighting can respond to changing lights and objects, at additional cost. A clear inspection view may use simplified neutral lighting. A daylight or optical-sensor analysis requires suitable units, source models, material data, and validation. A photorealistic image alone does not demonstrate that those requirements were met.'}
+    ],
+    terms:['Direct illumination','Indirect illumination','Global illumination','Environment map','Shadow map','Baked lighting','Dynamic lighting'],
+    twinConnection:'Graphics lighting helps a technician read shape. A lighting simulation used to make an engineering decision must also have calibrated inputs and validated assumptions.',
+    misconception:'A dark surface may be in shadow, face away from a light, have a dark material, or have faulty normals. Darkness alone does not identify the cause.',
+    labIntro:'Move the light around the object. Predict which faces brighten before you change the control.',
+    quiz:[
+      {question:'Light hits a white floor, then brightens the underside of a nearby machine. What is this?',options:['Indirect illumination','A UV seam','Frustum culling','A coordinate conversion'],answer:0,explanation:'The light has interacted with another surface before reaching the machine, so this is indirect illumination.'},
+      {question:'A realistic office render is being used to claim that desk illumination meets a target. What additional evidence is needed?',options:['A more dramatic camera angle','More saturated colors','Calibrated light/material inputs and a validated analysis method','A higher polygon count alone'],answer:2,explanation:'Visual plausibility does not establish quantitative illumination accuracy. Engineering analysis needs appropriate inputs, units, assumptions, and validation.'}
+    ],sourceIds:['path','pbr']
+  },
+  {
+    id:'performance',title:'A whole factory, in real time',kicker:'08 · PERFORMANCE',minutes:9,
+    summary:'Balance visual detail with responsiveness using LOD, culling, instancing, and streaming.',
+    objectives:['Convert frame time to frames per second','Choose an optimization for a specific bottleneck','Distinguish rendering speed from data freshness'],
+    sections:[
+      {heading:'Think in milliseconds',body:'Frames per second (FPS) measures image throughput. Frame time tells you the time available for each image: FPS ≈ 1,000 / frame time in milliseconds. A 60 FPS target gives about 16.7 ms per frame; 30 FPS gives about 33.3 ms. The CPU, GPU, memory, or asset loading can limit responsiveness. Measure the actual target device. A low triangle count does not guarantee a fast scene if shaders, shadows, transparency, or command overhead are expensive.'},
+      {heading:'Draw calls and instancing',body:'A draw call asks the graphics API to draw geometry with particular rendering state. Many tiny objects can cause substantial submission overhead. Instancing reuses compatible geometry and material settings to draw many copies efficiently, with per-instance differences such as transforms. Batching groups compatible work. Neither technique makes geometry or pixels free; it targets overhead and reuse, and its benefit depends on the workload.'},
+      {heading:'Spend detail where it is visible',body:'Level of detail (LOD) uses different representations depending on projected size or error. A distant valve might use a simpler mesh. Frustum culling skips objects outside the camera’s visible volume. Occlusion culling skips objects hidden behind other objects. Culling removes work that cannot contribute to the view; LOD changes how much detail represents something that can. Abrupt LOD changes can create visible popping.'},
+      {heading:'Load what the view needs',body:'Streaming brings data into memory progressively as it is needed. Large facilities and cities may be organized into spatial tiles with several detail levels. This controls download and memory costs as well as rendering load. Preserve important operational objects and IDs across LOD and streaming changes. A valve that disappears at a distance should not disappear from the asset registry or become a different pump when selected.'}
+    ],
+    terms:['FPS','Frame time','Bottleneck','Draw call','Instancing','Batching','Level of detail (LOD)','Frustum culling','Occlusion culling','Streaming'],
+    twinConnection:'For navigation, responsiveness often matters more than tiny geometric details. For an inspection task, required detail and measurement fidelity must survive optimization.',
+    misconception:'LOD reduces visual detail; it should not silently reduce the accuracy of a separate analysis model or erase asset identity.',
+    labIntro:'Toggle LOD, culling, and instancing. Compare which kind of work each technique reduces; displayed estimates are illustrative, not hardware benchmarks.',
+    quiz:[
+      {question:'A viewer takes 25 ms to produce each frame. Approximately what frame rate is that?',options:['25 FPS','40 FPS','60 FPS','100 FPS'],answer:1,explanation:'1,000 ms per second divided by 25 ms per frame equals 40 frames per second.'},
+      {question:'A scene has 5,000 identical chairs, and profiling shows high draw-submission overhead. Which technique is the most direct candidate?',options:['Instancing compatible chairs','Increasing texture size','Disabling timestamps','Giving every chair a unique material'],answer:0,explanation:'Instancing can submit repeated compatible geometry more efficiently. Profile afterward; it does not eliminate all per-instance GPU work.'}
+    ],sourceIds:['drawcalls','culling','tiles']
+  },
+  {
+    id:'interoperability',title:'Speaking the same 3D language',kicker:'09 · FORMATS & INTEROPERABILITY',minutes:9,
+    summary:'Understand glTF, OpenUSD, IFC, 3D Tiles, and the information that conversions can lose.',
+    objectives:['Match major formats to their main roles','Distinguish visual assets from semantic models','Plan checks for a model conversion'],
+    sections:[
+      {heading:'One format does not serve every purpose',body:'A compact viewer asset, a collaboratively authored scene, a building-information exchange, and a city-scale streaming dataset solve different problems. File extensions alone do not guarantee that a receiving application supports every feature. Ask what must survive: geometry, materials, hierarchy, units, asset IDs, properties, animation, or relationships. Then test a representative export rather than judging by whether the file opens.'},
+      {heading:'glTF and OpenUSD',body:'glTF is designed for efficient transmission and loading of 3D scenes and models, including common materials and animation; GLB is its binary container form. It is widely useful for runtime delivery. OpenUSD describes and composes scenes from assets and layers, supporting non-destructive overrides and collaboration across tools. It is more than a single mesh format. Neither format automatically provides a live connection to operational sensors.'},
+      {heading:'IFC and 3D Tiles',body:'IFC provides standardized descriptions of built assets, including their meaning and relationships, for building and infrastructure workflows. 3D Tiles organizes large geospatial 3D content for streaming and rendering using a spatial hierarchy. These roles can complement one another: an IFC-derived building may become display geometry in a larger tiled city while its semantic information is maintained in a connected data system. Conversion must explicitly preserve the information the application needs.'},
+      {heading:'A conversion checklist you can explain',body:'Check a known length, orientation, and position. Confirm the CRS and origin when aligning geographic data. Inspect material appearance, texture paths, normals, and transparency. Test the object hierarchy and stable asset IDs. Compare required properties and relationships. Keep the authoritative source and document the visual derivative. A point cloud or photogrammetric surface may capture appearance well while requiring separate work to identify individual operational assets.'}
+    ],
+    terms:['glTF','GLB','OpenUSD','IFC','3D Tiles','Interoperability','Semantic model','Asset ID','Coordinate reference system (CRS)','Photogrammetry'],
+    twinConnection:'A converted pump can look perfect while losing the ID that links it to telemetry. Visual inspection and semantic checks are both needed.',
+    misconception:'Converting a file successfully does not prove that all its meaning, units, materials, and relationships survived.',
+    labIntro:'Switch between CAD, mesh, point-cloud, and BIM representations. Inspect the attached information and decide what a connected viewer must preserve.',
+    quiz:[
+      {question:'You need to stream a city’s spatially organized 3D content at varying detail levels. Which standard directly addresses that role?',options:['A normal map','3D Tiles','An sRGB profile','A shadow map'],answer:1,explanation:'3D Tiles defines a spatial hierarchy and content organization for large 3D geospatial datasets. A renderer still decides how to display the content.'},
+      {question:'An IFC-derived model renders correctly, but clicking a pump no longer retrieves its readings. What is a likely missing connection?',options:['A stronger highlight','An additional camera','A preserved asset ID mapping to the operational data','A wider field of view'],answer:2,explanation:'The visual mesh needs a reliable link to the corresponding semantic or operational entity. Appearance does not establish that mapping.'}
+    ],sourceIds:['gltf','usd','ifc','tiles','crs']
+  },
+  {
+    id:'twins',title:'From a pretty model to a useful twin',kicker:'10 · PUT IT ALL TOGETHER',minutes:9,
+    summary:'Combine graphics, identity, telemetry, and uncertainty into a trustworthy operational view.',
+    objectives:['Interpret a reading with identity, units, time, and provenance','Separate measured, simulated, and illustrative values','Design a useful graphics view for an operational task'],
+    sections:[
+      {heading:'Link the right object to the right fact',body:'A useful connected view needs an explicit mapping from a selectable visual element to a stable asset ID. That ID leads to properties, relationships, measurements, and maintenance information. A pump can have several meshes but one operational identity. Two identical pumps can share the same geometry while having different identities and readings. Picking is the process of determining which scene element a user selected.'},
+      {heading:'A number needs context',body:'“68” is not enough. Record the quantity and units, such as temperature in °C; the asset and sensor; the measurement timestamp; and the data source. Event time describes when the observation occurred, while arrival time describes when the system received it. Latency and missing updates can make a value stale. “Real time” is a requirement defined by the task, not a guarantee provided by a moving 3D view.'},
+      {heading:'Measured, simulated, and illustrative are different',body:'A measured value comes from an observation and may include sensor uncertainty. A simulated value comes from a model and assumptions. An illustrative value is invented to teach or demonstrate behavior. Label these clearly. A color legend should specify its quantity, units, range, and meaning. Also represent unknown or stale data explicitly; using green for missing readings can falsely suggest normal operation.'},
+      {heading:'Design backward from a decision',body:'Suppose the task is to locate an overheating pump. Use enough geometry to identify it, preserve its asset mapping, show a timestamp and data status, provide an interpretable color scale, and allow a clear camera view. If the task is to verify physical clearance, use suitable geometry and accurate coordinates instead. Evaluate visual fidelity, spatial accuracy, data freshness, and model validity separately. They can improve independently and should be checked independently.'}
+    ],
+    terms:['Digital twin','Telemetry','Asset ID','Picking','Timestamp','Latency','Data freshness','Provenance','Uncertainty','Simulation','Semantic model'],
+    twinConnection:'Your final skill is choosing the right questions: Which asset? Which coordinate frame? Which time? Measured or simulated? Accurate enough for which decision?',
+    misconception:'Photorealism, physical accuracy, and data freshness are separate qualities. One does not prove the others.',
+    labIntro:'Inspect the sample pump telemetry. Change the reading and its age, and decide which information an operator needs before acting.',
+    quiz:[
+      {question:'A pump’s last reading is green, but its sensor has been offline for a day. What should the viewer communicate?',options:['Normal operation because green was the last color','A fresh value by interpolating indefinitely','An explicit stale or unknown status with the last timestamp','Nothing, as long as the pump still renders'],answer:2,explanation:'The last observation may still be useful, but must be marked stale. Missing fresh data is not evidence of normal operation.'},
+      {question:'Which bundle is most useful for interpreting a temperature overlay?',options:['Color, shininess, and triangle count','Asset identity, temperature units, timestamp, source, and legend','Camera name and screen resolution only','File size and texture format only'],answer:1,explanation:'These details tell you what the reading refers to, how to interpret it, when it was observed, and where it came from.'}
+    ],sourceIds:['twins','ifc']
+  }
+];
+
+const termData = [
+  ['Scene','A structured description of objects, transforms, materials, lights, and cameras used to generate a view.','pipeline'],
+  ['Rendering','Computing an image from a scene description.','pipeline'],
+  ['Frame','One image in a rendered sequence.','pipeline'],
+  ['GPU','Graphics processing unit; hardware suited to parallel work such as processing many vertices and image samples.','pipeline'],
+  ['CPU','Central processing unit; runs application logic and coordinates work, including commands sent to the graphics system.','pipeline'],
+  ['Digital twin','A digital representation connected to information about a physical asset or system for a defined purpose; a 3D view is an optional interface.','twins'],
+  ['Simulation','Using a model and assumptions to estimate how a system behaves. A simulated result is different from a direct measurement.','twins'],
+  ['Vertex','A mesh data element with a position and often attributes such as a normal and texture coordinates. Plural: vertices.','geometry'],
+  ['Edge','A connection between vertices in a mesh.','geometry'],
+  ['Face','A bounded surface element of a mesh, commonly represented as triangles for rendering.','geometry'],
+  ['Triangle','A face with three corners; a common basic surface primitive in real-time graphics.','geometry'],
+  ['Mesh','Connected vertices, edges, and faces describing a surface.','geometry'],
+  ['Topology','The connectivity of mesh elements, rather than their exact positions.','geometry'],
+  ['Normal','A direction perpendicular to a geometric surface, or a shading direction used to approximate its light response.','geometry'],
+  ['Wireframe','A display mode showing mesh edges so its structure can be inspected.','geometry'],
+  ['Tessellation','Approximating or subdividing surfaces with smaller primitives, often triangles for display.','geometry'],
+  ['CAD','Computer-aided design; tools and data for designing objects, often with precise parametric or analytic geometry.','geometry'],
+  ['BIM','Building information modeling; representing built assets with geometry plus structured properties and relationships.','geometry'],
+  ['Point cloud','A collection of sampled positions in 3D, sometimes with color or other attributes, without necessarily connected faces.','geometry'],
+  ['Voxel','A cell of a 3D grid, often storing occupancy, density, or another volumetric value.','geometry'],
+  ['Point','A position in a particular coordinate frame.','coordinates'],
+  ['Vector','A quantity with direction and magnitude, such as a displacement or velocity.','coordinates'],
+  ['Local space','Coordinates relative to an object’s own frame.','coordinates'],
+  ['World space','A shared coordinate frame for a scene.','coordinates'],
+  ['Transform','An operation mapping coordinates between positions or frames, commonly combining translation, rotation, and scale.','coordinates'],
+  ['Matrix','A rectangular array of numbers used, among other things, to represent and combine coordinate transformations.','coordinates'],
+  ['Translation','Moving positions by an offset.','coordinates'],
+  ['Rotation','Turning around an axis or pivot.','coordinates'],
+  ['Scale','Changing size by multiplying coordinates by scale factors.','coordinates'],
+  ['Scene graph','A hierarchy organizing scene elements, often allowing child objects to inherit parent transforms.','coordinates'],
+  ['Handedness','The left- or right-handed orientation convention of a coordinate system’s axes.','coordinates'],
+  ['Coordinate reference system (CRS)','A definition that gives coordinates spatial meaning through a coordinate system and a reference frame or datum.','coordinates'],
+  ['Camera','The viewpoint and projection settings used to create a rendered image.','cameras'],
+  ['View space','Coordinates expressed relative to the camera.','cameras'],
+  ['Projection','Mapping 3D camera-relative geometry toward a 2D image representation.','cameras'],
+  ['Perspective','A projection in which an object’s apparent scale decreases with distance from the camera.','cameras'],
+  ['Orthographic','A projection whose scale does not depend on distance from the camera.','cameras'],
+  ['Field of view (FOV)','The angular extent visible to a perspective camera, specified horizontally or vertically.','cameras'],
+  ['Aspect ratio','Image width divided by image height.','cameras'],
+  ['Frustum','The camera’s visible volume, often a truncated pyramid for a perspective camera.','cameras'],
+  ['Clipping plane','A boundary limiting the geometry included in a view, such as the near or far plane.','cameras'],
+  ['Clip space','Coordinates after projection and before perspective division, used for clipping against the view volume.','cameras'],
+  ['Screen space','Coordinates associated with the final viewport or image.','cameras'],
+  ['Rasterization','Determining image-sample coverage of projected primitives and generating fragments.','rasterization'],
+  ['Pixel','An element of a raster image; its final value can combine contributions from multiple fragments or samples.','rasterization'],
+  ['Fragment','A candidate contribution to an image sample generated during rasterization. It may be discarded or blended.','rasterization'],
+  ['Shader','A program executed by the graphics system to perform a stage of rendering or related computation.','rasterization'],
+  ['Vertex shader','A programmable stage that processes vertices, commonly transforming their positions.','rasterization'],
+  ['Fragment shader','A programmable stage calculating fragment outputs such as color; often called a pixel shader.','rasterization'],
+  ['Depth buffer','Image-associated depth storage used to test which opaque surfaces are nearer. Also called a z-buffer.','rasterization'],
+  ['Z-fighting','Flickering or unstable visibility when nearly coincident surfaces cannot be reliably distinguished by depth precision.','rasterization'],
+  ['Ray tracing','Testing rays against geometry to determine visibility or support effects such as shadows and reflections.','rasterization'],
+  ['Path tracing','A rendering approach that samples light paths with multiple interactions to estimate light transport.','rasterization'],
+  ['Anti-aliasing','Techniques that reduce sampling artifacts such as jagged edges and shimmering.','rasterization'],
+  ['Material','A description of a surface’s response to light and related appearance properties.','materials'],
+  ['Texture','Sampled data, often an image, used to vary surface properties or other rendering inputs.','materials'],
+  ['UV coordinates','Surface coordinates used to address a texture, commonly named U and V to distinguish them from spatial axes.','materials'],
+  ['PBR','Physically based rendering; a family of appearance methods informed by physical light behavior.','materials'],
+  ['Base color','A material input supplying diffuse color for dielectrics and reflected color for metals in common metallic-roughness models.','materials'],
+  ['Roughness','A material parameter describing microscopic surface variation and the spread of reflections.','materials'],
+  ['Metalness','A parameter distinguishing metallic from dielectric response in a common PBR workflow; also called metallic.','materials'],
+  ['Normal map','Texture data that perturbs shading normals to suggest surface detail without moving the mesh.','materials'],
+  ['Displacement','Changing geometry or the represented surface using offset data to create actual shape variation.','materials'],
+  ['sRGB','A common color space and nonlinear encoding used for display colors and many color images.','materials'],
+  ['Linear color','Values proportional to light intensity, suitable for lighting calculations and related operations.','materials'],
+  ['Tone mapping','Mapping a broad range of rendered light values into a range suitable for a display.','materials'],
+  ['Direct illumination','Light reaching a surface directly from a light source.','lighting'],
+  ['Indirect illumination','Light reaching a surface after interaction with other surfaces.','lighting'],
+  ['Global illumination','Accounting for light interactions across a scene, including indirect illumination.','lighting'],
+  ['Environment map','A representation of the surrounding environment, often used for lighting or reflections.','lighting'],
+  ['Shadow map','Depth information rendered from a light’s viewpoint and used to estimate whether a surface is shadowed.','lighting'],
+  ['Baked lighting','Illumination precomputed for a scene configuration and stored for later use.','lighting'],
+  ['Dynamic lighting','Lighting calculated to respond to scene changes at runtime.','lighting'],
+  ['FPS','Frames per second; the rate at which images are produced or displayed.','performance'],
+  ['Frame time','Time per frame, commonly measured in milliseconds. 1,000 divided by frame time gives approximate FPS.','performance'],
+  ['Bottleneck','The resource or stage currently limiting overall performance.','performance'],
+  ['Draw call','A graphics command to draw geometry with selected rendering state.','performance'],
+  ['Instancing','Drawing repeated compatible geometry using shared data and per-instance information such as transforms.','performance'],
+  ['Batching','Grouping compatible rendering work to reduce submission or state-change overhead.','performance'],
+  ['Level of detail (LOD)','Choosing a representation with appropriate detail for projected size, distance, or error requirements.','performance'],
+  ['Frustum culling','Skipping objects outside the camera’s visible volume.','performance'],
+  ['Occlusion culling','Skipping objects hidden behind other objects from the current viewpoint.','performance'],
+  ['Streaming','Loading data progressively as needed rather than requiring the entire dataset in memory at once.','performance'],
+  ['glTF','A Khronos standard designed for efficient transmission and loading of 3D scenes and models.','interoperability'],
+  ['GLB','The binary container form of glTF.','interoperability'],
+  ['OpenUSD','A scene-description system supporting composition of assets and layers with non-destructive overrides.','interoperability'],
+  ['IFC','Industry Foundation Classes; a standardized, vendor-neutral description of built assets and their information.','interoperability'],
+  ['3D Tiles','An OGC standard organizing large geospatial 3D content in a spatial hierarchy for streaming and rendering.','interoperability'],
+  ['Interoperability','The ability of systems to exchange and use information with its required meaning preserved.','interoperability'],
+  ['Semantic model','Structured information describing what entities are, their properties, and their relationships.','interoperability'],
+  ['Asset ID','A stable identifier linking a represented asset to information about that specific entity.','twins'],
+  ['Photogrammetry','Estimating 3D structure or measurements from photographs with appropriate reconstruction methods.','interoperability'],
+  ['Telemetry','Measurements or state observations transmitted from equipment or other sources.','twins'],
+  ['Picking','Determining which scene element corresponds to a user selection, such as a click.','twins'],
+  ['Timestamp','A recorded time associated with an event, observation, or receipt of data. Its meaning must be specified.','twins'],
+  ['Latency','Delay between relevant events, such as a measurement occurring and its arrival in a viewer.','twins'],
+  ['Data freshness','How current data is for its intended use, judged using timestamps and an explicit age policy.','twins'],
+  ['Provenance','Information about where data came from and how it was produced or transformed.','twins'],
+  ['Uncertainty','A description of limited knowledge or variability in a measurement or model result.','twins']
+];
+const glossary = termData.map(([term,definition,lessonId]) => ({term,definition,lessonId}));
+
+
+// Korean explanations retain the English vocabulary used in graphics tools and specifications.
+const lessonTranslationsKo = [
+  {
+    id:'pipeline', title:'Scene에서 화면까지', kicker:'01 · 전체 흐름 이해하기',
+    summary:'Renderer가 실제로 하는 일과 Digital twin에서 그래픽스가 맡는 역할을 알아봅니다.',
+    objectives:['3D Scene과 그 Scene을 Rendering한 이미지를 구분하기','Graphics pipeline의 주요 단계를 따라가기','시각화와 Simulation의 차이 설명하기'],
+    sections:[
+      {heading:'Scene은 이미지를 만드는 레시피입니다',body:'작은 공장 모형을 촬영한다고 상상해 보세요. 물체, 표면 재질, 조명, Camera가 필요합니다. 디지털 Scene은 이 재료들을 숫자로 표현합니다. Geometry는 형태를, Material은 표면의 특성을, Transform은 물체의 배치를 나타냅니다. 조명과 Camera는 우리가 물체를 어떻게 보는지 결정합니다. Renderer는 이 Scene을 이용해 이미지를 계산합니다. 같은 Scene이라도 Camera를 움직이면 여러 이미지를 만들 수 있습니다.'},
+      {heading:'Frame은 완성된 이미지 한 장입니다',body:'인터랙티브 Viewer는 같은 작업을 반복합니다. Scene을 갱신하고, 보이는 것을 판단하고, 형태를 이미지에 투영하고, 표면의 모습을 계산한 뒤 Frame을 표시합니다. 많은 Viewer는 Rasterization을 사용해 투영된 Triangle을 이미지의 Sample로 바꿉니다. GPU(Graphics processing unit)는 이런 병렬 계산을 대량으로 수행합니다. CPU는 애플리케이션 로직, 데이터 갱신, Rendering 명령을 조율합니다.'},
+      {heading:'Digital twin을 이루는 세 가지 층',body:'펌프를 세 가지 층으로 생각해 보세요. Visual model은 펌프의 위치와 생김새를 보여 줍니다. Semantic model은 이 물체가 특정 배관에 연결된 P-104 펌프임을 알려 줍니다. State data는 기록된 시점의 온도가 68 °C라고 알려 줍니다. Simulation은 내일의 온도를 예측할 수도 있습니다. 이 층들은 연결할 수 있지만, 보기 좋은 이미지 자체가 Asset의 정체, 최신 측정값, 검증된 예측을 제공하는 것은 아닙니다.'},
+      {heading:'Rendering과 Simulation은 서로 다른 질문에 답합니다',body:'Rendering은 “이 Scene에서 어떤 이미지가 만들어질까?”에 답합니다. 물리 Simulation은 예를 들어 “이 유체는 어떻게 흐를까?”에 답합니다. Simulation 결과를 그래픽스로 표현할 수는 있습니다. 온도에 따라 색을 바꾸거나, 계산된 로봇 관절 각도로 자세를 바꿀 수 있죠. 측정값이 1분에 한 번 도착해도 화면은 부드럽게 갱신될 수 있습니다. Camera의 움직임이 부드럽다는 이유로 데이터도 자주 갱신된다고 판단하면 안 됩니다.'}
+    ],
+    twinConnection:'Asset의 정체와 상태가 정확하다면, 단순한 펌프 모델로도 신뢰할 수 있는 점검 화면을 만들 수 있습니다. Photorealism은 별도의 요구 사항이며, 실제 작업에 도움이 될 때 선택합니다.',
+    misconception:'3D 모델이 자동으로 Digital twin이 되는 것은 아닙니다. 그래픽스는 서로 연결된 모델과 데이터를 보여 주는 인터페이스 중 하나입니다.',
+    labIntro:'Scene에서 화면으로 이어지는 단계를 하나씩 살펴보세요. 모델을 회전한 뒤 투영된 형태와 거친 Pixel 이미지가 어떻게 대응하는지 비교해 보세요.',
+    quiz:[
+      {question:'Camera는 부드럽게 움직이지만 펌프 값은 여전히 20분 전 값입니다. 어떻게 해석해야 할까요?',options:['화면이 부드러우므로 펌프 측정값도 실시간이다','Rendering과 데이터 갱신은 서로 다른 주기로 동작한다','Camera가 펌프의 물리 상태를 Simulation하고 있다','모델에 Triangle을 더 추가해야 한다'],explanation:'Frame 갱신과 Telemetry 갱신은 독립적입니다. 애니메이션의 부드러움이 아니라 측정 Timestamp와 Data freshness 정책을 확인하세요.'},
+      {question:'정지한 밸브 주위로 Camera를 회전했습니다. 가장 적절한 설명은 무엇일까요?',options:['밸브의 물리 상태가 바뀌었다','Material이 새로운 Geometry로 바뀌었다','Renderer가 같은 Scene을 다른 시점에서 그렸다','센서가 새로운 각도를 측정했다'],explanation:'시점이 바뀌면 이미지가 달라집니다. 밸브 자체나 현실의 상태가 바뀔 필요는 없습니다.'}
+    ]
+  },
+  {
+    id:'geometry', title:'형태를 이루는 기본 요소', kicker:'02 · GEOMETRY',
+    summary:'Vertex, Triangle, Normal을 알아보고, 형태의 세밀함과 처리 비용의 관계를 살펴봅니다.',
+    objectives:['Mesh를 서로 연결된 Vertex와 Face로 읽기','Normal이 Shading에 영향을 주는 이유 설명하기','CAD Tessellation과 Scan 데이터 구분하기'],
+    sections:[
+      {heading:'점에서 시작해 표면을 연결합니다',body:'Vertex는 공간상의 위치이며, Normal이나 Texture coordinate 같은 추가 정보를 포함하는 경우가 많습니다. Edge는 Vertex를 연결하고, Face는 경계 안을 채웁니다. 실시간 그래픽스에서는 보통 삼각형 Face를 Rendering합니다. Mesh는 이렇게 연결된 요소들의 모음입니다. 상자는 기하학적 모서리점 8개를 가지며 Triangle 12개로 덮을 수 있습니다. 그러나 같은 모서리점이라도 날카로운 Normal 경계나 Texture seam에서 속성을 분리해야 하므로, 파일에 저장되는 Vertex 레코드는 8개보다 많을 수 있습니다.'},
+      {heading:'Topology는 연결 방식입니다',body:'Geometry는 Vertex가 어디에 있는지를, Topology는 어떤 Vertex끼리 연결되는지를 알려 줍니다. 비슷하게 보이는 두 Mesh도 연결 방식, 구멍, 겹치는 Face가 다를 수 있습니다. Triangle을 늘리면 곡면의 Silhouette이 부드러워질 수 있지만, 잘못된 치수나 누락된 부품까지 고쳐지지는 않습니다. Wireframe 모드는 Edge를 드러내어 표면이 어떻게 구성되었는지 확인하게 해 줍니다.'},
+      {heading:'Normal은 표면이 향하는 방향을 알려 줍니다',body:'Geometric normal은 표면에 수직인 방향을 가리킵니다. Renderer는 조명이 부드러워 보이도록 Triangle 안에서 보간한 Shading normal도 사용합니다. Smooth shading은 성긴 곡면도 윤곽선 안쪽에서는 둥글게 보이게 할 수 있지만, 윤곽선 자체를 더 둥글게 만들지는 못합니다. 뒤집힌 Normal이나 반대 방향의 Face는 예상 밖의 조명을 만들 수 있고, Back-face culling이 켜져 있으면 한쪽 면이 사라질 수도 있습니다.'},
+      {heading:'CAD, Mesh, Scan 데이터',body:'CAD는 정밀한 Curve와 Surface로 형태를 기술하는 경우가 많습니다. Tessellation은 화면에 표시하기 위해 이 표면을 Triangle로 근사하며, 허용 오차 설정에 따라 디테일과 데이터 크기가 달라집니다. BIM은 벽, 설비 시스템, 속성 같은 건축 관련 의미를 더합니다. Point cloud는 보통 Scanner에서 얻은 3D Point들의 모음이며, 연결된 Face가 원래부터 들어 있는 것은 아닙니다. Voxel은 3D Grid의 한 칸으로, 점유 여부나 밀도 같은 Volume 데이터를 표현하는 데 유용합니다. 이들은 하나의 파일을 서로 다른 품질로 표현한 것이 아니라, 서로 다른 표현 방식입니다.'}
+    ],
+    twinConnection:'간섭이나 여유 공간을 점검하는 경우처럼 의사결정에 필요한 곳에 정밀한 Geometry를 사용하세요. 부지 전체를 보는 화면에서 멀리 있는 펌프의 모든 볼트까지 모델링할 필요는 드뭅니다.',
+    misconception:'Smooth shading은 조명 계산에 쓰이는 방향을 바꿉니다. Geometry를 추가하거나 Silhouette을 개선하지는 않습니다.',
+    labIntro:'Mesh detail을 높이면서 Silhouette과 Wireframe을 비교해 보세요. 어느 정도부터 Triangle을 더 늘려도 차이를 알아보기 어려운지 판단해 보세요.',
+    quiz:[
+      {question:'배관의 Shading은 매끈하지만 외곽선은 뚜렷한 육각형입니다. 외곽선을 가장 직접적으로 개선하는 방법은 무엇일까요?',options:['배관 둘레의 기하학적 Segment 수를 늘린다','센서의 Sampling rate를 높인다','Material 이름을 바꾼다','Semantic ID를 바꾼다'],explanation:'Silhouette은 Geometry가 결정합니다. 더 부드러운 Normal이나 Texture는 Shading을 바꿀 수 있지만, 빠진 윤곽 디테일을 추가하지는 못합니다.'},
+      {question:'Laser scan으로 수백만 개의 위치를 얻었지만 연결된 Face는 없습니다. 이 표현을 가장 직접적으로 부르는 이름은 무엇일까요?',options:['UV map','Point cloud','Scene graph','Shadow map'],explanation:'Point cloud는 공간상의 Sample들을 저장합니다. 연결된 표면을 만들려면 별도의 Reconstruction 또는 Meshing 단계가 필요합니다.'}
+    ]
+  },
+  {
+    id:'coordinates', title:'물체의 위치와 좌표 이해하기', kicker:'03 · COORDINATES & TRANSFORMS',
+    summary:'위치와 회전, Coordinate space, 단위, Scene hierarchy의 관계를 이해합니다.',
+    objectives:['Point와 Vector 구분하기','Local coordinate가 World coordinate로 바뀌는 과정 따라가기','흔한 정렬 오류와 단위 오류 진단하기'],
+    sections:[
+      {heading:'위치에는 기준이 필요합니다',body:'Point는 (2, 1, 0)처럼 위치를 나타냅니다. Vector는 오른쪽으로 2 m 이동하는 변위처럼 방향과 크기를 나타냅니다. 이 숫자에는 맥락이 필요합니다. 원점, 축, 단위는 무엇일까요? Local coordinate는 물체 자체의 기준에 속합니다. World coordinate는 Scene 전체가 공유하는 기준에서 위치를 나타냅니다. 수레의 바퀴는 수레에 대한 Local position이 그대로여도, 수레가 움직이면 World position이 바뀝니다.'},
+      {heading:'Translation, Rotation, Scale 이해하기',body:'Translation은 물체를 이동시키고, Rotation은 회전시키며, Scale은 크기를 바꿉니다. Transform은 이 연산들을 조합하며, 보통 Matrix로 표현합니다. 연산 순서도 중요합니다. Point를 오른쪽으로 옮긴 뒤 World origin을 중심으로 회전하면, 그 원점 주위를 돌게 됩니다. 먼저 회전한 뒤 오른쪽으로 옮기면 다른 위치에 도착합니다. 일반적인 Affine transform에서 Point는 Translation의 영향을 받지만, 방향 Vector는 받지 않습니다.'},
+      {heading:'Parent가 움직이면 Child도 따라갑니다',body:'Scene graph는 물체를 계층 구조로 정리합니다. 로봇 팔에 부착된 센서는 Parent의 Transform을 물려받습니다. 센서의 World transform은 자신의 Local transform과 모든 상위 물체의 Transform을 조합한 결과입니다. 그래서 로봇의 Base를 이동하면 관절 구조를 유지하면서 전체 조립체를 옮길 수 있습니다. 화면 표시용 계층이 운영 관계를 나타내는 Graph와 같을 필요는 없습니다. “장착되어 있다”와 “전력을 공급한다”는 서로 다른 관계입니다.'},
+      {heading:'Renderer를 의심하기 전에 좌표 규약을 확인하세요',body:'m와 mm를 잘못 해석하면 1,000배의 Scale 오류가 생깁니다. 도구마다 위쪽을 가리키는 축이 다르거나, Left-handed와 Right-handed 좌표계를 다르게 사용할 수 있습니다. 변환할 때 단위, 축 규약, 회전 순서, 원점을 확인하세요. 부지나 도시 데이터는 Datum과 단위를 포함한 Coordinate reference system(CRS)을 기록해야 합니다. 단순히 X와 Y를 바꾸는 것만으로 서로 다른 지리 데이터를 일반적으로 정합할 수는 없습니다.'}
+    ],
+    twinConnection:'센서 Marker는 장비와 같은 공간 기준으로 Transform해야 합니다. 그렇지 않으면 정확한 측정값도 엉뚱한 장비 위에 표시될 수 있습니다.',
+    misconception:'세 숫자가 같더라도 단위나 좌표 기준이 다르면 실제로는 서로 다른 위치를 뜻할 수 있습니다.',
+    labIntro:'Parent인 장비를 이동하고 회전해 보세요. 부착된 센서의 Local coordinate는 그대로인 상태에서 World coordinate가 어떻게 바뀔지 예측해 보세요.',
+    quiz:[
+      {question:'길이 1 m인 부품을 가져왔더니 1,000배 크게 나타납니다. 가장 먼저 무엇을 확인해야 할까요?',options:['Shadow의 부드러움','m와 mm 사이의 단위 변환','Texture 해상도','디스플레이의 Refresh rate'],explanation:'1,000배 차이는 m와 mm의 불일치를 강하게 시사합니다. Geometry를 편집하기 전에 선언된 단위와 Import 변환을 확인하세요.'},
+      {question:'센서가 움직이는 로봇 팔의 Child이고 Local transform은 그대로입니다. World position도 그대로일까요?',options:['Local 값이 고정되어 있으므로 항상 그대로다','Texture가 있을 때만 그대로다','아니다. Parent transform이 World space에서 센서를 움직일 수 있다','Child는 Parent의 영향을 받지 않으므로 그대로다'],explanation:'World transform에는 Parent로 이어지는 계층의 Transform이 포함됩니다. 장착 위치가 고정되어 있어도 센서는 움직이는 로봇 팔을 따라갑니다.'}
+    ]
+  },
+  {
+    id:'cameras', title:'3D 세계를 2D 화면에 담기', kicker:'04 · CAMERAS & PROJECTION',
+    summary:'Perspective, Orthographic, Field of view, Clipping을 실험합니다.',
+    objectives:['Perspective와 Orthographic projection 비교하기','물체의 실제 크기를 바꾸지 않고 FOV의 효과 설명하기','Local, World, View, Clip, Screen space의 흐름 따라가기'],
+    sections:[
+      {heading:'Camera는 바라보는 위치와 방향을 정합니다',body:'가상 Camera도 방 안에 놓인 실제 Camera처럼 위치와 방향을 가집니다. View transform은 Scene을 Camera 기준으로 표현합니다. 이어서 Projection이 Camera 기준의 Geometry를 이미지로 매핑합니다. Camera를 가까이 옮기는 것과 Field of view를 바꾸는 것은 서로 다릅니다. 둘 다 화면 속 물체를 크게 보이게 할 수 있지만, 공간적인 관계에 미치는 효과가 다릅니다.'},
+      {heading:'Perspective는 크기 변화로 깊이를 표현합니다',body:'Perspective projection에서는 실제 크기가 같은 물체도 Camera에서 멀수록 작게 보입니다. 평행선은 Vanishing point를 향해 모이는 것처럼 보일 수 있습니다. Field of view(FOV)는 보이는 영역의 각도입니다. Camera 위치가 같다면 FOV를 넓힐수록 더 많은 Scene이 화면에 들어오고, 중앙의 물체는 더 작게 보입니다. Aspect ratio는 이미지의 가로 길이를 세로 길이로 나눈 값입니다.'},
+      {heading:'Orthographic은 비교에 유용합니다',body:'Orthographic view에서는 Camera와의 거리가 물체의 투영된 Scale을 바꾸지 않습니다. 평행선은 계속 평행하게 보입니다. 그래서 평면도나 방향을 맞춘 설계 뷰에 유용합니다. 하지만 여전히 한 차원의 정보는 잃습니다. 이미지 평면에 비스듬한 Edge는 실제보다 짧게 보일 수 있습니다. 정확한 측정에는 보정되지 않은 Screenshot이 아니라 모델의 좌표와 단위를 사용해야 합니다.'},
+      {heading:'Coordinate space와 Clipping',body:'흔한 흐름은 Local → World → View → Clip → Normalized device coordinates → Screen입니다. Projection matrix가 Clip coordinate를 만들고, Perspective division을 거쳐 정규화된 좌표가 되며, Viewport가 이를 Pixel에 대응시킵니다. View frustum은 Camera가 볼 수 있는 공간입니다. Near와 Far clipping plane이 그 깊이 범위를 제한합니다. 범위 밖의 Geometry는 잘립니다. Camera가 너무 가까워졌을 때 표면이 사라진다면, 모델이 잘못되었다고 판단하기 전에 Near plane부터 확인하세요.'}
+    ],
+    twinConnection:'공간을 탐색할 때는 Perspective를, 방향을 맞춰 배치를 비교할 때는 Orthographic을 사용하세요. 측정 도구는 실제 모델 좌표에 연결해 두어야 합니다.',
+    misconception:'FOV를 바꾸는 Zoom과 Camera의 이동은 같은 연산이 아닙니다. 어느 쪽도 물체의 실제 치수를 바꾸지는 않습니다.',
+    labIntro:'Perspective와 Orthographic을 전환한 다음, 물체를 더 멀리 옮겨 보세요. 언제 화면상 크기가 바뀔지 예측해 보세요.',
+    quiz:[
+      {question:'같은 크기의 상자 두 개가 서로 다른 깊이에 있습니다. 두 상자의 방향도 같을 때 화면상 크기를 같게 유지하는 Projection은 무엇일까요?',options:['Perspective','Orthographic','Normal map','Depth buffer'],explanation:'Orthographic projection은 거리에 따라 Scale이 달라지지 않습니다. 투영된 형태까지 같으려면 두 상자의 방향도 같아야 합니다.'},
+      {question:'Camera를 움직이지 않고 FOV를 넓히면 중앙의 물체는 어떻게 될까요?',options:['물체의 실제 크기가 커진다','더 많은 Scene이 들어오므로 대체로 작게 보인다','Local coordinate가 바뀐다','Triangle 수가 두 배로 늘어난다'],explanation:'시야각이 넓어지면 같은 이미지 면적에 더 많은 주변 공간이 들어옵니다. Geometry 자체는 그대로입니다.'}
+    ]
+  },
+  {
+    id:'rasterization', title:'Triangle이 Pixel이 되기까지', kicker:'05 · RENDERING PIPELINE',
+    summary:'투영된 Triangle에서 최종 이미지까지, 가시성과 Shading의 처리 과정을 따라갑니다.',
+    objectives:['Rasterization과 Fragment shading 설명하기','Depth buffer의 역할 설명하기','Rasterization, Ray tracing, Path tracing 비교하기'],
+    sections:[
+      {heading:'Rasterization은 덮인 Sample을 찾습니다',body:'Transform과 Clipping을 거친 Triangle은 이미지의 일부 영역을 덮습니다. Rasterization은 어떤 이미지 Sample이 덮였는지 판단하고, Triangle 내부에서 속성을 보간합니다. 이 과정에서 Pixel에 기여할 수 있는 후보인 Fragment가 만들어집니다. Pixel은 최종 이미지의 요소이며, Fragment와 정확히 같은 것은 아닙니다. 겹친 여러 Triangle이 한 Pixel에 대한 Fragment를 만들 수 있고, Multisampling에서는 Pixel 안의 여러 Coverage sample을 고려할 수 있습니다.'},
+      {heading:'Shader가 표면의 모습을 계산합니다',body:'Shader는 그래픽스 시스템이 실행하는 프로그램입니다. Vertex shader는 보통 Vertex 위치를 Transform하고 속성을 다음 단계로 전달합니다. Pixel shader라고도 부르는 Fragment shader는 Fragment의 색 같은 값을 계산합니다. Texture를 읽고, Material 속성과 조명을 조합할 수도 있습니다. 이후의 Test와 Blending이 해당 Fragment를 출력에 반영할지, 어떻게 반영할지 결정합니다.'},
+      {heading:'Depth는 “어느 표면이 앞에 있나?”에 답합니다',body:'불투명 Geometry를 처리할 때 Depth buffer는 이미지 Sample의 깊이 정보를 저장합니다. Depth test는 새 Fragment와 저장된 Depth를 비교해, 제출 순서와 관계없이 가까운 표면이 먼 표면을 가리게 합니다. 투명 표면은 추가 처리가 필요합니다. 일반적인 불투명 Depth test만으로는 투명 표면의 Blending 순서를 해결할 수 없습니다. 거의 같은 위치에 겹친 표면은 제한된 Depth 정밀도 때문에 깜박일 수 있으며, 이를 Z-fighting이라고 합니다.'},
+      {heading:'빛과 가시성을 찾는 다른 방법들',body:'Ray tracing은 Ray와 Scene geometry의 교차를 검사하며, Camera 가시성, Shadow, Reflection 계산에 사용할 수 있습니다. Path tracing은 여러 상호작용을 거치는 경로를 Sampling하여 Indirect light를 포함한 Light transport를 추정합니다. Sample을 늘리면 보통 무작위 Noise가 줄지만 계산 비용은 증가합니다. 많은 실시간 엔진은 Rasterization에 Ray-traced 효과를 결합합니다. Anti-aliasing은 계단 모양의 경계와 다른 Sampling artifact를 줄이며, 원래 모델에 정확한 Geometry를 추가하는 것은 아닙니다.'}
+    ],
+    twinConnection:'벽이 펌프를 가린다면 Depth test는 올바르게 동작하고 있는 것입니다. Section plane이나 Transparency 같은 점검 기능은 Viewer가 드러내는 대상을 의도적으로 바꿉니다.',
+    misconception:'Ray tracing은 Ray와 Geometry를 다루는 여러 기법의 범주입니다. 전체 이미지를 Path tracing했다는 뜻도, 물리적 정확성이 보장된다는 뜻도 아닙니다.',
+    labIntro:'Triangle이 거친 Pixel grid를 어떻게 덮는지 살펴보세요. Grid 해상도를 높이고 경계가 어떻게 달라지는지 비교해 보세요.',
+    quiz:[
+      {question:'불투명 벽 뒤의 불투명 펌프는 가려져야 합니다. 이미지 Sample에서 어느 표면이 보일지 주로 결정하는 것은 무엇일까요?',options:['파일 이름','Depth test','센서 Timestamp','UV seam'],explanation:'Depth test는 Depth 값을 이용해 가까운 불투명 표면과 먼 불투명 표면을 구분합니다. 파일 순서는 올바른 가시성 규칙이 아닙니다.'},
+      {question:'Noise가 많은 Path-traced 이미지가 Sample을 늘리자 깨끗해졌습니다. 무엇이 개선된 것일까요?',options:['센서 측정의 정확도','CAD 치수의 정밀도','Light transport에 대한 통계적 추정','Digital twin 데이터의 최신성'],explanation:'Sample을 늘리면 보통 Rendering 추정의 Sampling noise가 줄어듭니다. 이로써 별개의 Geometry나 Telemetry의 정확성을 검증할 수는 없습니다.'}
+    ]
+  },
+  {
+    id:'materials', title:'금속은 왜 금속처럼 보일까?', kicker:'06 · MATERIALS & TEXTURES',
+    summary:'UV, Texture map, PBR, Roughness, Metallic 반응, 색 처리 방식을 알아봅니다.',
+    objectives:['Geometry, Material, Texture 구분하기','Roughness와 Metalness의 효과 예측하기','Normal map이 형태를 바꾸지 않는 이유 설명하기'],
+    sections:[
+      {heading:'Geometry는 형태, Material은 빛에 대한 반응입니다',body:'같은 구형 물체도 페인트를 칠한 플라스틱, 결이 있는 금속, 고무처럼 보일 수 있습니다. Material은 표면이 빛과 어떻게 상호작용하는지 정의합니다. Texture는 표면 위치에 따라 속성을 바꾸는 Sample 데이터이며, 흔히 이미지 형태입니다. UV coordinate는 그 이미지 안의 주소 역할을 합니다. 상자를 펼친 뒤 라벨을 인쇄하는 모습을 떠올려 보세요. 이 매핑을 위해 표면을 잘라 펼친 곳에는 Seam이 생깁니다.'},
+      {heading:'자주 쓰는 PBR 설정 읽기',body:'Physically based rendering(PBR)은 빛의 물리적 거동을 반영한 Material model을 사용합니다. Metallic-roughness 방식에서 Base color는 비금속의 Diffuse color를 정하고, 금속의 반사색에 영향을 줍니다. Roughness는 미세한 표면 변화의 정도입니다. 낮을수록 Reflection이 선명해지고, 높을수록 넓게 퍼집니다. Metalness는 금속과 Dielectric의 반응을 구분합니다. 단순히 “반짝임”을 조절하는 값은 아닙니다. 매끈한 플라스틱에도 강한 Highlight가 생길 수 있습니다.'},
+      {heading:'Map마다 저장하는 정보가 다릅니다',body:'Base-color map은 색을, Roughness map은 표면의 반응을 위치별로 바꿉니다. Normal map은 Shading 방향을 바꾸어, Mesh의 Vertex를 움직이지 않고도 조명 아래에서 홈이나 요철이 있는 것처럼 보이게 합니다. Silhouette을 바꾸거나 실제 간격을 만들지는 않습니다. Displacement는 Renderer의 방식에 따라 Geometry 또는 표현되는 표면을 바꿀 수 있습니다. Texture 해상도와 Mesh 해상도는 독립적입니다. 라벨이 선명해져도 각진 배관의 곡면이 더 부드러워지지는 않습니다.'},
+      {heading:'색에는 일관된 처리 과정이 필요합니다',body:'색 이미지는 흔히 sRGB로 Encoding됩니다. 조명 계산에는 일반적으로 Linear 값을 사용하므로, Renderer는 입력 색을 작업 공간으로 변환하고 출력을 디스플레이에 맞게 변환합니다. Roughness나 Normal 같은 Data map은 일반적인 색 이미지처럼 취급하지 않습니다. Tone mapping은 더 넓은 범위의 Rendering 광량을 디스플레이가 표현할 범위에 맞춥니다. 색 처리가 잘못되면 Scene 전체의 모습이 달라질 수 있습니다. 조명 세기만 올리는 것은 신뢰할 수 있는 해결책이 아닙니다.'}
+    ],
+    twinConnection:'광택 있는 금속 표현은 장비를 식별하는 데 도움이 될 수 있지만, 경보 색상은 데이터를 나타내는 시각적 규칙입니다. 명확한 Legend를 제공하고 사실적인 조명이 그 의미를 흐리지 않도록 하세요.',
+    misconception:'Normal map은 찌그러짐이 있는 것처럼 보이게 할 수 있지만, 그 깊이나 기계적 Clearance에 미치는 영향을 확인해 주지는 않습니다.',
+    labIntro:'Roughness와 Metalness를 비교해 보세요. 어느 설정이 Reflection의 선명함을 바꾸고, 어느 설정이 Material의 반응 유형을 바꿀지 예측해 보세요.',
+    quiz:[
+      {question:'손상된 배관의 실제 찌그러짐을 Silhouette에 나타내려면 어떤 변경이 필요할까요?',options:['Normal map만 사용한다','Geometry 또는 적절한 Displacement 표현을 바꾼다','Base color의 밝기를 높인다','UV coordinate의 이름을 바꾼다'],explanation:'Normal map은 Shading 방향을 바꿉니다. 윤곽선에 영향을 주는 찌그러짐은 형태 자체나, 표현되는 표면을 실제로 변위시키는 기법으로 나타내야 합니다.'},
+      {question:'플라스틱 코팅을 매우 매끈하고 선명한 Highlight가 있는 표면으로 만들려 합니다. 가장 적절한 설정은 무엇일까요?',options:['반짝인다는 이유만으로 Metalness를 높인다','Metalness와 Roughness를 모두 낮춘다','Reflection을 선명하게 만들려고 Roughness를 높인다','모든 조명을 없앤다'],explanation:'매끈한 비금속 표면도 선명한 Reflection을 가질 수 있습니다. Metalness는 Material의 유형을, Roughness는 Reflection이 퍼지는 정도를 나타냅니다.'}
+    ]
+  },
+  {
+    id:'lighting', title:'빛으로 형태를 읽기', kicker:'07 · LIGHT & SHADOW',
+    summary:'빛의 방향, Shadow, 반사된 빛이 Scene을 이해하기 쉽게 만드는 과정을 살펴봅니다.',
+    objectives:['표면의 방향이 밝기에 미치는 영향 설명하기','Direct light와 Indirect light 구분하기','시각화 조명과 공학적 분석 구분하기'],
+    sections:[
+      {heading:'빛을 받는 각도가 중요합니다',body:'빛을 정면으로 향한 표면과 비스듬히 기울어진 표면은 빛을 다르게 받습니다. 단순한 Diffuse model에서는 Surface normal과 빛의 방향이 얼마나 정렬되는지에 따라 밝기가 결정됩니다. 표면 뒤에 있는 빛의 Direct diffuse 기여는 0이 되도록 제한합니다. 그래서 회색 물체도 Color texture 없이 형태를 드러낼 수 있습니다. 반대로 Normal이 잘못되면 Geometry가 멀쩡한 Mesh도 깨진 것처럼 보일 수 있습니다.'},
+      {heading:'Direct illumination과 Indirect illumination',body:'Direct illumination은 광원에서 표면으로 바로 도착하는 빛입니다. Indirect illumination은 바닥에 반사된 햇빛이 벽에 닿는 것처럼, 다른 표면과 상호작용한 뒤 도착하는 빛입니다. Global illumination은 Scene 전체의 이러한 상호작용을 고려하는 넓은 문제를 가리킵니다. Environment map은 주변 세계에서 들어오는 빛을 표현할 수 있습니다. Ambient 밝기 항은 유용한 단순화이지만, 반사된 빛을 완전히 계산한 것은 아닙니다.'},
+      {heading:'Shadow는 빛이 도달할 수 있는지의 문제입니다',body:'표면이 빛을 향하고 있어도 다른 물체가 빛을 막으면 Shadow 안에 들어갑니다. Shadow map은 광원의 시점에서 Rendering한 Depth를 이용해 이를 추정합니다. Ray-traced shadow는 Ray를 따라 가시성을 검사합니다. 넓이를 가진 광원이 부분적으로 가려지면 Soft shadow가 생깁니다. 해상도 한계, Sampling, 수치적 Offset 때문에 Shadow artifact가 생길 수 있으므로, 어두운 반점이 반드시 실제 결함을 뜻하지는 않습니다.'},
+      {heading:'목적에 맞는 조명을 선택하세요',body:'Baked lighting은 특정 Scene 구성의 조명 일부를 미리 계산하여 Runtime 작업을 줄입니다. Dynamic lighting은 바뀌는 조명과 물체에 반응할 수 있지만 추가 비용이 듭니다. 점검 화면은 형태가 잘 보이는 단순하고 중립적인 조명을 사용할 수 있습니다. 반면 일조나 광학 센서 분석에는 적절한 단위, 광원 모델, Material 데이터, 검증이 필요합니다. Photorealistic 이미지 자체가 이런 조건을 충족했다는 증거는 아닙니다.'}
+    ],
+    twinConnection:'그래픽스 조명은 작업자가 형태를 읽는 데 도움이 됩니다. 공학적 판단에 쓰는 Lighting simulation에는 보정된 입력과 검증된 가정도 필요합니다.',
+    misconception:'표면이 어두운 이유는 Shadow, 광원을 등진 방향, 어두운 Material, 잘못된 Normal 등 여러 가지일 수 있습니다. 어둡다는 사실만으로 원인을 알 수는 없습니다.',
+    labIntro:'물체 주위로 빛을 옮겨 보세요. 조절하기 전에 어느 Face가 더 밝아질지 예측해 보세요.',
+    quiz:[
+      {question:'빛이 흰 바닥에 닿은 뒤 근처 장비의 아랫면을 밝힙니다. 이것은 무엇일까요?',options:['Indirect illumination','UV seam','Frustum culling','Coordinate conversion'],explanation:'빛이 장비에 도착하기 전에 다른 표면과 상호작용했으므로 Indirect illumination입니다.'},
+      {question:'사실적인 사무실 Render를 근거로 책상 조도가 목표를 충족한다고 주장합니다. 어떤 추가 근거가 필요할까요?',options:['더 극적인 Camera 각도','더 높은 색 채도','보정된 Light·Material 입력과 검증된 분석 방법','더 많은 Polygon 수만 있으면 된다'],explanation:'시각적으로 그럴듯하다고 해서 조도의 정량적 정확성이 입증되는 것은 아닙니다. 공학적 분석에는 적절한 입력, 단위, 가정, 검증이 필요합니다.'}
+    ]
+  },
+  {
+    id:'performance', title:'공장 전체를 실시간으로 보기', kicker:'08 · PERFORMANCE',
+    summary:'LOD, Culling, Instancing, Streaming으로 시각적 디테일과 반응성의 균형을 맞춥니다.',
+    objectives:['Frame time을 FPS로 환산하기','특정 Bottleneck에 맞는 최적화 선택하기','Rendering 속도와 데이터 최신성 구분하기'],
+    sections:[
+      {heading:'밀리초 단위로 생각하세요',body:'Frames per second(FPS)는 초당 생성되는 이미지 수를 나타냅니다. Frame time은 이미지 한 장에 쓰는 시간입니다. FPS ≈ 1,000 ÷ Frame time(ms)로 계산할 수 있습니다. 60 FPS의 목표 시간은 Frame당 약 16.7 ms, 30 FPS는 약 33.3 ms입니다. CPU, GPU, Memory, Asset loading 중 어느 것이든 반응성을 제한할 수 있습니다. 실제 대상 기기에서 측정하세요. Triangle이 적어도 Shader, Shadow, Transparency, 명령 처리 비용이 크면 빠른 Scene이 되지 않을 수 있습니다.'},
+      {heading:'Draw call과 Instancing',body:'Draw call은 특정 Rendering state로 Geometry를 그리도록 Graphics API에 요청하는 명령입니다. 작은 물체가 많으면 명령 제출 Overhead가 커질 수 있습니다. Instancing은 호환되는 Geometry와 Material 설정을 재사용해 여러 복사본을 효율적으로 그리며, Transform 같은 값은 Instance마다 다르게 줄 수 있습니다. Batching은 호환되는 작업을 묶습니다. 어느 방식도 Geometry나 Pixel 처리 비용을 없애지는 않습니다. Overhead 감소와 재사용을 위한 기법이며, 효과는 작업 구성에 따라 다릅니다.'},
+      {heading:'보이는 곳에 디테일을 사용하세요',body:'Level of detail(LOD)은 화면에 투영된 크기나 허용 오차에 따라 다른 표현을 사용합니다. 멀리 있는 밸브에는 단순한 Mesh를 쓸 수 있습니다. Frustum culling은 Camera의 가시 영역 밖에 있는 물체를 건너뜁니다. Occlusion culling은 다른 물체에 가려진 물체를 건너뜁니다. Culling은 화면에 기여하지 못하는 작업을 제거하고, LOD는 화면에 기여할 수 있는 물체의 표현 디테일을 조절합니다. LOD가 갑자기 바뀌면 튀어 보이는 Popping이 생길 수 있습니다.'},
+      {heading:'현재 뷰에 필요한 것을 불러오세요',body:'Streaming은 필요한 데이터를 순차적으로 Memory에 가져옵니다. 큰 시설이나 도시는 여러 Detail level을 가진 공간 Tile로 구성할 수 있습니다. 이를 통해 Rendering 부하뿐 아니라 다운로드와 Memory 비용도 조절합니다. LOD나 Streaming이 바뀌어도 중요한 운영 객체와 ID는 유지해야 합니다. 멀리서 보이지 않게 된 밸브가 Asset registry에서도 사라지거나, 선택했을 때 다른 펌프로 인식되어서는 안 됩니다.'}
+    ],
+    twinConnection:'공간 탐색에서는 아주 작은 Geometry 디테일보다 반응성이 더 중요할 때가 많습니다. 점검 작업에서는 필요한 디테일과 측정 충실도가 최적화 후에도 유지되어야 합니다.',
+    misconception:'LOD는 시각적 디테일을 줄이는 기법입니다. 별도 분석 모델의 정확성을 몰래 낮추거나 Asset의 정체를 지워서는 안 됩니다.',
+    labIntro:'LOD, Culling, Instancing을 바꾸어 보세요. 각 기법이 어떤 종류의 작업을 줄이는지 비교하세요. 표시되는 추정치는 설명용이며 Hardware benchmark가 아닙니다.',
+    quiz:[
+      {question:'Viewer가 Frame 한 장을 만드는 데 25 ms를 사용합니다. 대략 몇 FPS일까요?',options:['25 FPS','40 FPS','60 FPS','100 FPS'],explanation:'1초의 1,000 ms를 Frame당 25 ms로 나누면 초당 40 Frame입니다.'},
+      {question:'Scene에 동일한 의자 5,000개가 있고, Profiling 결과 Draw 명령 제출 Overhead가 큽니다. 가장 직접적으로 시도할 기법은 무엇일까요?',options:['호환되는 의자에 Instancing 적용','Texture 크기 늘리기','Timestamp 표시 끄기','모든 의자에 고유한 Material 부여'],explanation:'Instancing은 호환되는 반복 Geometry를 더 효율적으로 제출할 수 있습니다. 적용 후 다시 Profiling하세요. Instance별 GPU 작업이 모두 사라지는 것은 아닙니다.'}
+    ]
+  },
+  {
+    id:'interoperability', title:'서로 통하는 3D 데이터', kicker:'09 · FORMATS & INTEROPERABILITY',
+    summary:'glTF, OpenUSD, IFC, 3D Tiles의 역할과 변환 과정에서 잃을 수 있는 정보를 이해합니다.',
+    objectives:['주요 Format을 각각의 중심 역할과 연결하기','시각적 Asset과 Semantic model 구분하기','모델 변환에서 확인할 항목 계획하기'],
+    sections:[
+      {heading:'하나의 Format이 모든 목적을 해결하지는 않습니다',body:'가벼운 Viewer용 Asset, 협업으로 제작하는 Scene, 건축 정보 교환, 도시 규모의 Streaming 데이터는 서로 다른 문제를 해결합니다. 파일 확장자만으로는 받는 애플리케이션이 모든 기능을 지원한다고 보장할 수 없습니다. 무엇이 보존되어야 하는지 먼저 정하세요. Geometry, Material, Hierarchy, 단위, Asset ID, 속성, Animation, 관계 중 무엇이 필요할까요? 파일이 열리는지만 확인하지 말고 대표적인 Export 결과를 실제로 시험해야 합니다.'},
+      {heading:'glTF와 OpenUSD',body:'glTF는 일반적인 Material과 Animation을 포함한 3D Scene과 모델을 효율적으로 전송하고 불러오기 위해 설계되었습니다. GLB는 그 Binary container 형식입니다. glTF는 Runtime 배포에 널리 유용합니다. OpenUSD는 Asset과 Layer를 바탕으로 Scene을 기술하고 합성하며, 원본을 보존하는 Override와 도구 간 협업을 지원합니다. 단순한 Mesh format 이상의 역할을 합니다. 어느 Format도 운영 센서와의 실시간 연결을 자동으로 제공하지는 않습니다.'},
+      {heading:'IFC와 3D Tiles',body:'IFC는 건물과 인프라 작업에서 쓰이는 자산의 의미와 관계를 표준화하여 기술합니다. 3D Tiles는 공간 Hierarchy를 이용해 대규모 지리 공간 3D 콘텐츠를 Streaming하고 Rendering할 수 있게 구성합니다. 두 역할은 서로 보완할 수 있습니다. 예를 들어 IFC에서 만든 건물이 도시의 Tile 안에서 화면 표시용 Geometry가 되고, Semantic 정보는 연결된 데이터 시스템에 유지될 수 있습니다. 변환할 때는 애플리케이션에 필요한 정보가 명시적으로 보존되도록 해야 합니다.'},
+      {heading:'설명할 수 있는 변환 점검 목록',body:'알고 있는 길이, 방향, 위치를 확인하세요. 지리 데이터를 정렬할 때는 CRS와 원점을 확인하세요. Material의 모습, Texture 경로, Normal, Transparency를 살펴보세요. 객체 Hierarchy와 안정적인 Asset ID를 시험하고, 필요한 속성과 관계를 비교하세요. 기준이 되는 원본은 보관하고, 화면 표시용으로 파생된 모델의 변환 내역을 기록하세요. Point cloud나 Photogrammetry 표면은 외관을 잘 담을 수 있지만, 개별 운영 Asset을 식별하려면 별도 작업이 필요할 수 있습니다.'}
+    ],
+    twinConnection:'변환한 펌프가 완벽하게 보여도 Telemetry에 연결하는 ID가 사라질 수 있습니다. 시각적 점검과 Semantic 점검을 모두 해야 합니다.',
+    misconception:'파일 변환이 성공했다고 해서 의미, 단위, Material, 관계가 모두 보존되었다고 입증되는 것은 아닙니다.',
+    labIntro:'CAD, Mesh, Point cloud, BIM 표현을 바꾸어 보세요. 첨부된 정보를 살펴보고, 연결된 Viewer가 무엇을 보존해야 할지 판단해 보세요.',
+    quiz:[
+      {question:'도시의 공간적으로 구성된 3D 콘텐츠를 다양한 Detail level로 Streaming해야 합니다. 이 역할을 직접 다루는 표준은 무엇일까요?',options:['Normal map','3D Tiles','sRGB profile','Shadow map'],explanation:'3D Tiles는 대규모 3D 지리 공간 데이터의 공간 Hierarchy와 콘텐츠 구성을 정의합니다. 콘텐츠를 어떻게 표시할지는 Renderer가 결정합니다.'},
+      {question:'IFC에서 변환한 모델은 올바르게 Rendering되지만, 펌프를 눌러도 측정값이 나오지 않습니다. 어떤 연결이 빠졌을 가능성이 높을까요?',options:['더 강한 Highlight','추가 Camera','운영 데이터와 연결되는 Asset ID 매핑의 보존','더 넓은 FOV'],explanation:'시각적 Mesh는 대응되는 Semantic 또는 운영 Entity와 신뢰할 수 있게 연결되어야 합니다. 겉모습이 맞는다고 이 매핑까지 성립하는 것은 아닙니다.'}
+    ]
+  },
+  {
+    id:'twins', title:'보기 좋은 모델에서 유용한 Twin으로', kicker:'10 · 하나로 연결하기',
+    summary:'그래픽스, Asset identity, Telemetry, Uncertainty를 연결해 신뢰할 수 있는 운영 화면을 만듭니다.',
+    objectives:['Asset identity, 단위, 시각, 출처와 함께 측정값 해석하기','Measured, Simulated, Illustrative 값 구분하기','운영 작업에 도움이 되는 그래픽스 뷰 설계하기'],
+    sections:[
+      {heading:'올바른 물체를 올바른 정보에 연결하세요',body:'유용한 연결형 화면에는 선택 가능한 시각적 요소와 안정적인 Asset ID 사이의 명시적 매핑이 필요합니다. 이 ID로 속성, 관계, 측정값, 유지보수 정보를 찾습니다. 하나의 펌프는 여러 Mesh로 구성되어도 운영상으로는 하나의 정체를 가질 수 있습니다. 동일하게 생긴 두 펌프는 같은 Geometry를 공유하면서도 서로 다른 ID와 측정값을 가질 수 있습니다. Picking은 사용자가 어떤 Scene 요소를 선택했는지 판단하는 과정입니다.'},
+      {heading:'숫자에는 맥락이 필요합니다',body:'“68”만으로는 충분하지 않습니다. 온도와 °C처럼 물리량과 단위를 기록하고, 해당 Asset과 센서, 측정 Timestamp, 데이터 출처를 함께 기록하세요. Event time은 관측이 일어난 시각이며, Arrival time은 시스템이 그 관측을 받은 시각입니다. Latency와 누락된 갱신 때문에 값이 오래된 상태가 될 수 있습니다. “Real time”은 작업에 따라 정의되는 요구 사항이지, 움직이는 3D 화면이 보장해 주는 특성이 아닙니다.'},
+      {heading:'Measured, Simulated, Illustrative는 다릅니다',body:'Measured 값은 관측에서 얻으며 센서의 Uncertainty가 포함될 수 있습니다. Simulated 값은 모델과 가정에서 계산됩니다. Illustrative 값은 학습이나 시연을 위해 만든 가상의 값입니다. 이를 명확히 표시하세요. Color legend에는 물리량, 단위, 범위, 의미를 명시해야 합니다. Unknown이나 Stale 상태도 별도로 표현하세요. 측정값이 없는 상태를 초록색으로 표시하면 정상 작동 중이라는 잘못된 인상을 줄 수 있습니다.'},
+      {heading:'내려야 할 결정에서 거꾸로 설계하세요',body:'과열된 펌프를 찾는 작업을 생각해 보세요. 펌프를 식별할 만큼의 Geometry를 사용하고, Asset 매핑을 보존하고, Timestamp와 데이터 상태를 표시하고, 해석 가능한 Color scale과 명확한 Camera 뷰를 제공하세요. 반면 물리적 Clearance를 검증하는 작업이라면 적절한 Geometry와 정확한 좌표가 필요합니다. Visual fidelity, 공간 정확도, Data freshness, Model validity는 따로 평가하세요. 각각 독립적으로 개선될 수 있으므로, 각각 따로 확인해야 합니다.'}
+    ],
+    twinConnection:'마지막으로 익힐 능력은 올바른 질문을 고르는 것입니다. 어떤 Asset인가? 어떤 좌표 기준인가? 언제의 값인가? Measured인가, Simulated인가? 어떤 결정에 충분히 정확한가?',
+    misconception:'Photorealism, 물리적 정확성, Data freshness는 서로 다른 특성입니다. 하나가 좋다고 나머지까지 입증되는 것은 아닙니다.',
+    labIntro:'예시 펌프의 Telemetry를 살펴보세요. 측정값과 경과 시간을 바꾸고, 운영자가 행동하기 전에 어떤 정보가 필요한지 판단해 보세요.',
+    quiz:[
+      {question:'펌프의 마지막 측정값은 초록색이지만 센서가 하루 동안 Offline입니다. Viewer는 무엇을 전달해야 할까요?',options:['마지막 색이 초록색이므로 정상 작동 중이라고 표시한다','계속 보간하여 최신 값인 것처럼 표시한다','마지막 Timestamp와 함께 명확한 Stale 또는 Unknown 상태를 표시한다','펌프가 계속 Rendering되면 아무것도 표시하지 않아도 된다'],explanation:'마지막 관측값도 유용할 수 있지만, 오래된 값이라는 사실을 표시해야 합니다. 최신 데이터가 없다는 것은 정상 작동의 증거가 아닙니다.'},
+      {question:'온도 Overlay를 해석할 때 가장 유용한 정보 묶음은 무엇일까요?',options:['색, 반짝임, Triangle 수','Asset identity, 온도 단위, Timestamp, 출처, Legend','Camera 이름과 화면 해상도만','파일 크기와 Texture format만'],explanation:'이 정보는 측정 대상이 무엇인지, 값을 어떻게 해석하는지, 언제 관측했는지, 어디서 얻었는지를 알려 줍니다.'}
+    ]
+  }
+];
+
+const lessonsKo = lessons.map(lesson => {
+  const translated = lessonTranslationsKo.find(item => item.id === lesson.id);
+  if (!translated) throw new Error(`Missing Korean lesson: ${lesson.id}`);
+  return {...lesson, ...translated, quiz: lesson.quiz.map((question, i) => ({...question, ...translated.quiz[i]}))};
+});
+
+
+// Keep term names in English so the vocabulary matches graphics tools and specifications.
+const glossaryKoTranslations = [
+  ['Scene','화면을 만들기 위해 필요한 Object, Transform, Material, Light, Camera를 구조적으로 정리한 장면 정보입니다.','장면 씬'],
+  ['Rendering','Scene에 담긴 정보를 바탕으로 이미지를 계산해 만드는 과정입니다.','렌더링 렌더 이미지 생성'],
+  ['Frame','연속으로 Rendering되는 이미지 중 한 장입니다.','프레임 한 장'],
+  ['GPU','Graphics processing unit의 약자입니다. 수많은 Vertex나 이미지 Sample을 처리하는 것처럼 병렬 작업에 적합한 하드웨어입니다.','그래픽 처리 장치 그래픽카드 병렬'],
+  ['CPU','Central processing unit의 약자입니다. 애플리케이션 로직을 실행하고, 그래픽 시스템에 명령을 보내는 등 작업 전체를 조정합니다.','중앙 처리 장치 프로세서'],
+  ['Digital twin','정해진 목적을 위해 실제 Asset이나 시스템의 정보와 연결된 디지털 표현입니다. 3D View는 이를 다루는 여러 인터페이스 중 하나이며, 필수 조건은 아닙니다.','디지털 트윈 디지털트윈 쌍둥이'],
+  ['Simulation','모델과 가정을 사용해 시스템의 동작을 추정하는 과정입니다. Simulation 결과는 직접 측정한 값과 구분해야 합니다.','시뮬레이션 모의실험 예측'],
+  ['Vertex','Mesh를 구성하는 데이터 요소입니다. 위치를 가지며, Normal이나 Texture 좌표 같은 속성을 함께 담기도 합니다. 복수형은 vertices입니다.','정점 버텍스 버텍시스'],
+  ['Edge','Mesh에서 Vertex와 Vertex를 잇는 연결입니다.','모서리 에지 엣지 변'],
+  ['Face','Mesh에서 경계로 둘러싸인 면 요소입니다. Rendering할 때는 흔히 Triangle로 표현합니다.','면 페이스'],
+  ['Triangle','세 개의 꼭짓점으로 이루어진 Face입니다. 실시간 그래픽에서 널리 쓰이는 기본 표면 Primitive입니다.','삼각형 트라이앵글'],
+  ['Mesh','서로 연결된 Vertex, Edge, Face로 표면을 표현한 구조입니다.','메시 메쉬 망'],
+  ['Topology','Mesh 요소들이 서로 어떻게 연결되어 있는지를 뜻합니다. 각 요소의 정확한 위치와는 구분됩니다.','토폴로지 위상 연결 구조'],
+  ['Normal','기하학적 표면에 수직인 방향, 또는 표면이 빛에 반응하는 모습을 근사하기 위해 Shading에 사용하는 방향입니다.','법선 노멀 수직 방향'],
+  ['Wireframe','Mesh의 Edge를 표시해 내부 구조를 살펴볼 수 있게 하는 화면 모드입니다.','와이어프레임 와이어 프레임 철사'],
+  ['Tessellation','표면을 더 작은 Primitive로 나누거나 근사하는 과정입니다. 화면에 표시하기 위해 Triangle로 바꾸는 경우가 많습니다.','테셀레이션 테쎌레이션 삼각분할 표면 분할'],
+  ['CAD','Computer-aided design의 약자입니다. 물체를 설계하는 도구와 데이터를 말하며, 정확한 Parametric geometry나 Analytic geometry를 사용하는 경우가 많습니다.','캐드 컴퓨터 지원 설계 파라메트릭'],
+  ['BIM','Building information modeling의 약자입니다. 건축물이나 시설의 Geometry에 구조화된 속성과 관계 정보를 함께 담는 방식입니다.','빔 건설 정보 모델링 건축 정보 모델링'],
+  ['Point cloud','3D 공간에서 샘플링한 위치들의 집합입니다. 색상이나 다른 속성이 포함될 수 있지만, 점들을 잇는 Face가 반드시 있는 것은 아닙니다.','포인트 클라우드 포인트클라우드 점군 점 구름'],
+  ['Voxel','3D Grid를 구성하는 한 칸입니다. 공간의 점유 여부, 밀도 또는 다른 체적 값을 저장하는 데 자주 사용합니다.','복셀 볼륨 격자 체적'],
+  ['Point','특정 Coordinate frame을 기준으로 나타낸 위치입니다.','점 위치 포인트'],
+  ['Vector','방향과 크기를 함께 갖는 양입니다. 변위나 속도가 대표적인 예입니다.','벡터 방향 크기 변위'],
+  ['Local space','Object 자신의 Coordinate frame을 기준으로 표현한 좌표 공간입니다.','로컬 공간 지역 좌표 자체 좌표'],
+  ['World space','Scene 전체에서 함께 사용하는 Coordinate frame입니다.','월드 공간 세계 좌표 공통 좌표'],
+  ['Transform','좌표를 다른 위치나 Coordinate frame으로 옮기는 연산입니다. 흔히 Translation, Rotation, Scale을 조합합니다.','변환 트랜스폼 좌표 변환'],
+  ['Matrix','숫자를 행과 열로 배열한 구조입니다. 좌표 Transform을 표현하거나 여러 Transform을 결합하는 데 사용됩니다.','행렬 매트릭스'],
+  ['Translation','일정한 Offset만큼 위치를 옮기는 연산입니다.','이동 평행이동 트랜슬레이션'],
+  ['Rotation','Axis 또는 Pivot을 중심으로 회전시키는 연산입니다.','회전 로테이션 축 피벗'],
+  ['Scale','좌표에 Scale factor를 곱해 크기를 바꾸는 연산입니다.','크기 배율 스케일 확대 축소'],
+  ['Scene graph','Scene 요소를 계층 구조로 정리한 것입니다. Child object가 Parent의 Transform을 이어받도록 구성하는 경우가 많습니다.','씬 그래프 장면 그래프 계층 부모 자식'],
+  ['Handedness','Coordinate system의 Axis 방향을 정하는 왼손 또는 오른손 규칙입니다.','손잡이 왼손 좌표계 오른손 좌표계 좌수 우수'],
+  ['Coordinate reference system (CRS)','Coordinate system과 Reference frame 또는 Datum을 통해 좌표가 실제 공간에서 무엇을 뜻하는지 정의하는 체계입니다.','좌표 참조 체계 좌표 참조 시스템 좌표계 기준계 데이텀'],
+  ['Camera','Rendering 이미지를 만드는 데 사용하는 시점과 Projection 설정입니다.','카메라 시점'],
+  ['View space','Camera를 기준으로 표현한 좌표 공간입니다.','뷰 공간 카메라 공간 시점 좌표'],
+  ['Projection','Camera를 기준으로 표현된 3D Geometry를 2D 이미지 표현으로 옮기는 과정입니다.','투영 프로젝션 사영'],
+  ['Perspective','Camera에서 멀어질수록 Object가 화면에서 작게 보이는 Projection 방식입니다.','원근 원근 투영 퍼스펙티브'],
+  ['Orthographic','Camera와의 거리에 따라 화면상의 배율이 달라지지 않는 Projection 방식입니다.','직교 투영 정사영 오소그래픽'],
+  ['Field of view (FOV)','Perspective Camera가 볼 수 있는 범위를 각도로 나타낸 값입니다. 수평 방향 또는 수직 방향으로 정의합니다.','시야각 화각 시야'],
+  ['Aspect ratio','이미지의 가로 길이를 세로 길이로 나눈 비율입니다.','종횡비 화면 비율 가로세로비'],
+  ['Frustum','Camera가 볼 수 있는 3D 영역입니다. Perspective Camera에서는 흔히 꼭대기가 잘린 피라미드 모양입니다.','절두체 프러스텀 시야 볼륨 시야체'],
+  ['Clipping plane','화면에 포함할 Geometry의 범위를 제한하는 평면입니다. Near plane과 Far plane이 대표적인 예입니다.','클리핑 평면 절단면 근평면 원평면'],
+  ['Clip space','Projection 이후, Perspective division 이전의 좌표 공간입니다. 시야 영역을 기준으로 Geometry를 Clipping하는 데 사용합니다.','클립 공간 클리핑 공간'],
+  ['Screen space','최종 Viewport 또는 이미지에 대응하는 좌표 공간입니다.','스크린 공간 화면 좌표'],
+  ['Rasterization','Projection된 Primitive가 어떤 이미지 Sample을 덮는지 계산하고 Fragment를 생성하는 과정입니다.','래스터화 래스터라이제이션 래스터라이징'],
+  ['Pixel','Raster image를 구성하는 한 요소입니다. 최종 값에는 여러 Fragment 또는 Sample의 기여가 합쳐질 수 있습니다.','픽셀 화소'],
+  ['Fragment','Rasterization 중 생성되는 이미지 Sample의 기여 후보입니다. 이후 처리에서 버려지거나 다른 값과 Blending될 수 있습니다.','프래그먼트 조각'],
+  ['Shader','Rendering 단계나 관련 계산을 수행하기 위해 그래픽 시스템에서 실행하는 프로그램입니다.','셰이더 쉐이더'],
+  ['Vertex shader','Vertex를 처리하는 프로그래밍 가능한 단계입니다. Vertex의 위치를 Transform하는 작업을 흔히 수행합니다.','버텍스 셰이더 정점 셰이더 정점 쉐이더'],
+  ['Fragment shader','색상 같은 Fragment 출력값을 계산하는 프로그래밍 가능한 단계입니다. Pixel shader라고도 부릅니다.','프래그먼트 셰이더 픽셀 셰이더 픽셀 쉐이더'],
+  ['Depth buffer','이미지와 연결된 Depth 저장 공간입니다. 불투명 표면 중 어느 것이 더 가까운지 검사하는 데 사용하며, Z-buffer라고도 부릅니다.','깊이 버퍼 뎁스 버퍼 지버퍼'],
+  ['Z-fighting','거의 겹친 표면들을 Depth 정밀도로 안정적으로 구분하지 못해, 보이는 면이 깜빡이거나 불안정하게 바뀌는 현상입니다.','지 파이팅 제트 파이팅 겹침 깜빡임'],
+  ['Ray tracing','Ray와 Geometry의 교차를 검사해 가시성을 판단하거나, Shadow와 Reflection 같은 효과를 계산하는 기법입니다.','레이 트레이싱 광선 추적'],
+  ['Path tracing','여러 번의 상호작용이 포함된 빛의 경로를 샘플링해 Light transport를 추정하는 Rendering 방식입니다.','패스 트레이싱 경로 추적'],
+  ['Anti-aliasing','톱니 모양의 경계나 반짝임처럼 Sampling 때문에 생기는 시각적 결함을 줄이는 기법입니다.','안티앨리어싱 안티에일리어싱 계단 현상 톱니'],
+  ['Material','표면이 빛에 반응하는 방식과 그에 관련된 외관 속성을 정의한 정보입니다.','머티리얼 재질 소재'],
+  ['Texture','표면 속성이나 다른 Rendering 입력값에 공간적인 변화를 주기 위한 Sampled data입니다. 이미지 형태인 경우가 많습니다.','텍스처 텍스쳐 질감'],
+  ['UV coordinates','Texture에서 읽을 위치를 지정하는 표면 좌표입니다. 공간의 Axis와 구분하기 위해 흔히 U와 V라는 이름을 사용합니다.','유브이 좌표 UV좌표 텍스처 좌표'],
+  ['PBR','Physically based rendering의 약자입니다. 빛의 물리적 동작을 바탕으로 표면의 외관을 표현하는 여러 기법을 가리킵니다.','물리 기반 렌더링 피비알'],
+  ['Base color','흔히 쓰는 Metallic-Roughness 모델에서, 비금속에는 Diffuse color를, 금속에는 Reflection의 색상을 제공하는 Material 입력값입니다.','기본 색상 베이스 컬러 바탕색'],
+  ['Roughness','미세한 표면의 불규칙함과 Reflection이 퍼지는 정도를 표현하는 Material 파라미터입니다.','거칠기 러프니스 반사 퍼짐'],
+  ['Metalness','일반적인 PBR 작업 방식에서 금속과 비금속의 빛 반응을 구분하는 파라미터입니다. Metallic이라고도 부릅니다.','금속성 메탈니스 메탈릭'],
+  ['Normal map','Mesh를 실제로 움직이지 않고 Shading normal을 변화시켜 표면의 세부 요철이 있는 것처럼 보이게 하는 Texture data입니다.','노멀 맵 법선 맵 요철'],
+  ['Displacement','Offset data를 사용해 Geometry 또는 표현된 표면을 변경하여 실제 형태 변화를 만드는 기법입니다.','디스플레이스먼트 변위 실제 요철'],
+  ['sRGB','디스플레이의 색상과 많은 컬러 이미지에 사용하는 일반적인 Color space이자 비선형 인코딩 방식입니다.','에스알지비 색 공간 비선형'],
+  ['Linear color','빛의 세기에 비례하는 값으로 표현한 색상입니다. Lighting 계산과 그에 관련된 연산에 적합합니다.','선형 색상 리니어 컬러 선형 공간'],
+  ['Tone mapping','Rendering된 넓은 범위의 빛 값을 디스플레이에서 표현하기에 적합한 범위로 옮기는 과정입니다.','톤 매핑 톤매핑 명암 범위'],
+  ['Direct illumination','Light source에서 표면에 직접 도달하는 빛입니다.','직접 조명 직접광'],
+  ['Indirect illumination','다른 표면과 상호작용한 뒤 도달하는 빛입니다.','간접 조명 간접광 반사광'],
+  ['Global illumination','Indirect illumination을 포함해 Scene 전반에 걸친 빛의 상호작용을 고려하는 방식입니다.','전역 조명 글로벌 일루미네이션 GI'],
+  ['Environment map','주변 환경을 표현한 데이터입니다. Lighting이나 Reflection에 자주 사용합니다.','환경 맵 환경맵 주변광'],
+  ['Shadow map','Light의 시점에서 Rendering한 Depth 정보입니다. 표면이 그림자에 들어 있는지 추정하는 데 사용합니다.','그림자 맵 섀도 맵 쉐도우 맵'],
+  ['Baked lighting','특정 Scene 구성을 기준으로 Lighting을 미리 계산하고, 나중에 사용할 수 있도록 저장한 결과입니다.','베이크 조명 베이킹 조명 사전 계산 조명'],
+  ['Dynamic lighting','실행 중 Scene 변화에 반응하도록 계산하는 Lighting입니다.','동적 조명 다이내믹 조명 실시간 조명'],
+  ['FPS','Frames per second의 약자입니다. 1초에 이미지를 생성하거나 표시하는 횟수입니다.','초당 프레임 프레임률 프레임 레이트'],
+  ['Frame time','Frame 한 장에 걸리는 시간으로, 보통 밀리초(ms) 단위로 측정합니다. 1,000을 Frame time으로 나누면 대략적인 FPS를 구할 수 있습니다.','프레임 시간 렌더링 시간 밀리초'],
+  ['Bottleneck','현재 전체 성능을 제한하고 있는 자원이나 처리 단계입니다.','병목 병목현상 성능 제한'],
+  ['Draw call','선택한 Rendering state로 Geometry를 그리도록 지시하는 그래픽 명령입니다.','드로 콜 드로우 콜 그리기 호출'],
+  ['Instancing','공유 데이터와 각 Instance별 Transform 등의 정보를 사용해, 서로 호환되는 반복 Geometry를 그리는 기법입니다.','인스턴싱 인스턴스 반복 복제'],
+  ['Batching','호환되는 Rendering 작업을 묶어 명령 제출이나 State 변경에 드는 오버헤드를 줄이는 기법입니다.','배칭 배치 묶음 일괄 처리'],
+  ['Level of detail (LOD)','화면에 투영된 크기, 거리 또는 허용 오차에 맞는 Detail 수준의 표현을 선택하는 방식입니다.','상세 수준 세부 수준 디테일 레벨 엘오디'],
+  ['Frustum culling','Camera가 볼 수 있는 영역 바깥의 Object를 Rendering 대상에서 제외하는 기법입니다.','프러스텀 컬링 시야체 컬링 시야 밖 제외'],
+  ['Occlusion culling','현재 시점에서 다른 Object 뒤에 가려진 Object를 Rendering 대상에서 제외하는 기법입니다.','오클루전 컬링 가림 컬링 가려짐 제외'],
+  ['Streaming','전체 데이터를 한 번에 메모리에 올리는 대신, 필요한 데이터를 점진적으로 불러오는 방식입니다.','스트리밍 점진 로딩 순차 로딩'],
+  ['glTF','3D Scene과 모델을 효율적으로 전송하고 불러오기 위해 설계된 Khronos 표준입니다.','지엘티에프 3D 전송 형식'],
+  ['GLB','glTF를 Binary container에 담은 형식입니다.','지엘비 바이너리 컨테이너 이진 형식'],
+  ['OpenUSD','Asset과 Layer를 조합하고, 원본을 훼손하지 않는 Override를 적용할 수 있는 Scene description 시스템입니다.','오픈유에스디 USD 유에스디 장면 기술'],
+  ['IFC','Industry Foundation Classes의 약자입니다. 건축물·시설과 그 정보를 특정 업체에 종속되지 않는 방식으로 표현하는 표준입니다.','아이에프씨 건설 정보 교환'],
+  ['3D Tiles','대규모 지리 공간 3D 콘텐츠를 공간 계층 구조로 구성하여 Streaming과 Rendering에 사용할 수 있도록 하는 OGC 표준입니다.','3D 타일 스리디 타일 지리 공간 타일'],
+  ['Interoperability','시스템들이 정보를 주고받고 사용할 때, 필요한 의미를 보존할 수 있는 능력입니다.','상호운용성 호환성 정보 교환'],
+  ['Semantic model','Entity가 무엇인지, 어떤 속성을 갖는지, 서로 어떤 관계인지를 구조적으로 설명한 정보입니다.','의미 모델 시맨틱 모델 의미 정보'],
+  ['Asset ID','표현된 Asset을 바로 그 대상의 정보와 연결하는 안정적인 식별자입니다.','자산 식별자 설비 식별자 에셋 아이디 고유번호'],
+  ['Photogrammetry','적절한 Reconstruction 기법을 사용해 사진에서 3D 구조나 치수를 추정하는 방법입니다.','사진 측량 포토그래메트리 사진 기반 복원'],
+  ['Telemetry','장비나 다른 정보원에서 전송된 측정값 또는 상태 관측값입니다.','텔레메트리 원격 측정 센서 데이터'],
+  ['Picking','클릭 같은 사용자 선택이 Scene의 어느 요소에 해당하는지 알아내는 과정입니다.','피킹 선택 클릭 선택'],
+  ['Timestamp','이벤트, 관측 또는 데이터 수신과 관련해 기록된 시각입니다. 어떤 시점을 뜻하는지 명확히 정의해야 합니다.','타임스탬프 타임 스탬프 시각 기록 시간 기록'],
+  ['Latency','관련된 두 이벤트 사이의 지연 시간입니다. 예를 들어 실제 측정이 일어난 시점부터 그 값이 Viewer에 도착할 때까지의 시간입니다.','지연 지연 시간 레이턴시'],
+  ['Data freshness','데이터가 사용 목적에 비추어 얼마나 최신인지를 뜻합니다. Timestamp와 명시적인 허용 경과 시간 정책으로 판단합니다.','데이터 최신성 데이터 신선도 최신 상태'],
+  ['Provenance','데이터가 어디에서 왔고, 어떻게 만들어지거나 변환되었는지를 알려 주는 정보입니다.','출처 이력 계보 데이터 출처'],
+  ['Uncertainty','측정값이나 모델 결과에 남아 있는 지식의 한계 또는 변동성을 설명한 정보입니다.','불확실성 오차 범위 변동성']
+];
+
+const glossaryKo = glossary.map((entry, index) => {
+  const translation = glossaryKoTranslations[index];
+  if (!translation || translation[0] !== entry.term) throw new Error('Korean glossary terms must match the English glossary.');
+  return {...entry, definition:translation[1], aliases:translation[2]};
+});
+
+
+const uiKorean = {
+  'Skip to content':'본문으로 이동',
+  'Course navigation':'강의 탐색',
+  'LEARN BY EXPLORING':'직접 실험하며 배우기',
+  'THE FOUNDATIONS PATH':'기초 학습 과정',
+  'Course overview':'강의 전체 보기',
+  '← Course overview':'← 강의 전체 보기',
+  'Lessons':'강의 목록',
+  'Final challenge':'종합 도전',
+  'Visual vocabulary':'핵심 용어 사전',
+  'Sources & study tips ↗':'참고 자료와 학습 팁 ↗',
+  'Your progress':'학습 진도',
+  'Saved in this browser':'이 브라우저에 저장됩니다',
+  'Toggle course navigation':'강의 메뉴 열기/닫기',
+  'THE LEARNING STUDIO':'직접 체험하는 학습 공간',
+  'Computer graphics 101':'Computer Graphics 기초',
+  'Find a term':'용어 찾기',
+  'Beginner friendly':'입문자 과정',
+  'From pixels to digital twins':'픽셀에서 Digital Twin까지',
+  'Explore. Predict. Understand.':'실험하고, 예측하고, 이해하기.',
+  'COMPUTER GRAPHICS FOR DIGITAL TWINS':'DIGITAL TWIN을 위한 COMPUTER GRAPHICS',
+  'Understand the':'픽셀 뒤에 숨은',
+  'world behind':'3D의 원리,',
+  'the pixels.':'직접 이해하기.',
+  'Turn unfamiliar 3D terms into things you can see, change, and explain.':'낯선 3D 용어를 직접 보고, 바꾸고, 설명할 수 있는 지식으로 만들어 보세요.',
+  'Try the final challenge':'종합 도전 시작',
+  'Continue learning':'이어서 학습하기',
+  'Start exploring':'학습 시작하기',
+  '10 visual lessons':'눈으로 배우는 강의 10개',
+  '20 practice questions':'이해 확인 문제 20개',
+  'No coding needed':'코딩 없이 학습',
+  'ONE SCENE. MANY LAYERS.':'하나의 SCENE, 다양한 구성 요소',
+  'Illustrative model':'학습용 예시 모델',
+  'Build intuition before memorizing definitions.':'정의를 외우기 전에 원리를 먼저 느껴 보세요.',
+  'Predict what will happen. Move a slider. Connect the result to a real digital-twin decision.':'결과를 먼저 예측하고 슬라이더를 움직여 보세요. 실험 결과를 실제 Digital Twin 설계 판단에 연결해 보세요.',
+  'at your own pace':'나만의 속도로 학습',
+  'YOUR LEARNING PATH':'학습 순서',
+  'From a vertex to a living model.':'Vertex 하나에서 데이터와 연결된 모델까지.',
+  'All lessons are open to explore':'모든 강의를 자유롭게 학습할 수 있습니다',
+  '01 — BUILD THE SCENE':'01 — SCENE 구성하기',
+  '02 — MAKE THE IMAGE':'02 — 이미지 만들기',
+  '03 — MAKE IT USEFUL':'03 — 실제로 활용하기',
+  'THE BIG IDEA':'핵심 관점',
+  'A beautiful model is only the beginning.':'멋진 3D 모델은 시작일 뿐입니다.',
+  'LIVE DATA & MEANING':'실시간 데이터와 의미',
+  'LIGHT & MATERIALS':'LIGHT와 MATERIAL',
+  'GEOMETRY & SPACE':'GEOMETRY와 공간',
+  'Computer graphics turns a scene into an image. A digital twin also connects that scene to real assets and trustworthy data.':'Computer Graphics는 Scene을 이미지로 바꿉니다. Digital Twin은 여기에 실제 자산과 신뢰할 수 있는 데이터의 연결을 더합니다.',
+  'See how it comes together':'각 요소가 연결되는 방식 보기',
+  'APPLY WHAT YOU LEARN':'배운 내용을 적용해 보세요',
+  'Design a pump twin':'펌프 Digital Twin 설계하기',
+  'Design a pump twin.':'펌프 Digital Twin 설계하기.',
+  'Make five practical choices about a factory scene. Get feedback on every decision.':'공장 Scene을 위한 다섯 가지 설계 결정을 내려 보세요. 각 선택에 대한 해설을 확인할 수 있습니다.',
+  'Open final challenge':'종합 도전 열기',
+  'Lesson steps':'강의 학습 단계',
+  'Understand':'개념 이해',
+  'Experiment':'직접 실험',
+  'Check understanding':'이해 확인',
+  'AFTER THIS LESSON, YOU CAN…':'이 강의를 마치면 할 수 있어요',
+  'A common mix-up':'혼동하기 쉬운 부분',
+  'Try it for yourself':'직접 실험해 보기',
+  'IN A DIGITAL TWIN':'DIGITAL TWIN에서는',
+  'WORDS TO KNOW':'알아 두면 좋은 용어',
+  'GO DEEPER':'더 깊이 알아보기',
+  'THE INTERACTIVE LAB':'인터랙티브 실험실',
+  'Change something. Notice what happens.':'직접 바꾸고, 변화를 관찰하세요.',
+  'Hands on':'직접 체험',
+  'Before you move a control':'조작하기 전에 먼저 예측해 보세요',
+  'Put it into words':'자신의 말로 설명해 보세요',
+  'What changed? What stayed the same? Explain the result using one of this lesson’s key terms.':'무엇이 바뀌었고 무엇은 그대로인가요? 이번 강의의 핵심 용어를 하나 이상 사용해 결과를 설명해 보세요.',
+  'You’re building a clearer picture.':'이해가 한 단계 더 깊어졌습니다.',
+  'You answered both questions correctly. You can revisit the lab or keep going.':'두 문제를 모두 맞혔습니다. 실험을 다시 살펴보거나 다음 강의로 이동할 수 있습니다.',
+  'Next lesson':'다음 강의',
+  'Practice again':'다시 풀기',
+  'CHECK YOUR INTUITION':'이해한 내용 확인하기',
+  'Answer choices':'답안 선택',
+  'Check answer':'정답 확인',
+  'Revisit the lab':'실험 다시 보기',
+  'No timer. No penalty. Learning happens in the feedback.':'시간제한이나 감점은 없습니다. 해설을 통해 이해를 넓혀 보세요.',
+  'Exactly.':'맞습니다.',
+  'Not quite — here’s the key idea.':'다시 생각해 보세요. 핵심은 이렇습니다.',
+  'Choose another answer and try again.':'다른 답을 선택해 다시 확인해 보세요.',
+  'Next question':'다음 문제',
+  'Complete lesson':'강의 완료',
+  'YOUR FIELD GUIDE':'곁에 두고 보는 용어 사전',
+  'Learn the language.':'핵심 용어 익히기.',
+  'Plain-English definitions, connected to the lessons where you can see them in action.':'주요 용어는 English로, 설명은 쉬운 한국어로 제공합니다. 관련 강의에서 실제로 어떻게 작동하는지 확인해 보세요.',
+  'Search a term, like mesh, PBR, or OpenUSD…':'Mesh, PBR, OpenUSD 또는 한국어로 검색…',
+  'Search glossary':'용어 사전 검색',
+  'No matching terms yet.':'일치하는 용어가 없습니다.',
+  'Try a shorter word, a full term, or a related idea.':'더 짧은 검색어, 정식 용어, 또는 관련 개념으로 검색해 보세요.',
+  'KEEP EXPLORING':'학습을 이어 가세요',
+  'A solid foundation.':'탄탄한 기초에서',
+  'A path to go deeper.':'더 깊은 이해로.',
+  'This course introduces ideas visually. The sources below provide the specifications and technical detail behind them.':'이 과정에서는 시각적인 실험으로 개념을 익힙니다. 아래 원문 자료에서 관련 규격과 기술적 세부 내용을 더 살펴볼 수 있습니다.',
+  '01 / Predict first':'01 / 먼저 예측하기',
+  'Before touching a slider, say what you think will change.':'슬라이더를 움직이기 전에 어떤 변화가 생길지 말해 보세요.',
+  '02 / Change one thing':'02 / 한 번에 하나씩 바꾸기',
+  'Keep other controls steady so you can see cause and effect.':'다른 설정은 유지하고 하나만 바꾸면 원인과 결과를 쉽게 파악할 수 있습니다.',
+  '03 / Explain it aloud':'03 / 소리 내어 설명하기',
+  'Use one new term to explain a decision in a digital twin.':'새로 배운 용어 하나를 사용해 Digital Twin 설계 결정을 설명해 보세요.',
+  'How to read the experiments':'실험을 이해하는 방법',
+  'The labs are teaching models. They simplify rendering, materials, and performance so one concept is easy to see. Estimated frame budgets are not device benchmarks. Twin telemetry is simulated; no real assets or sensors are connected.':'실험은 학습을 위한 모형입니다. 한 가지 개념에 집중할 수 있도록 Rendering, Material, 성능 계산을 단순화했습니다. 표시된 Frame budget 추정치는 실제 기기의 Benchmark가 아닙니다. Twin의 Telemetry도 예시 데이터이며 실제 자산이나 센서와 연결되어 있지 않습니다.',
+  'Progress is stored only in this browser. It does not sync across devices. This independent learning resource is not affiliated with Khan Academy or Brilliant.':'학습 진도는 이 브라우저에만 저장되며 다른 기기로 동기화되지 않습니다. 이 독립 학습 자료는 Khan Academy 또는 Brilliant와 제휴한 콘텐츠가 아닙니다.',
+  'Reset saved learning progress':'저장된 학습 진도 초기화',
+  'Clear all lesson and challenge answers in this browser?':'이 브라우저에 저장된 모든 강의와 종합 도전 답안을 지울까요?',
+  'Clear progress':'진도 초기화',
+  'Keep progress':'진도 유지',
+  'THE FINAL CHALLENGE':'종합 도전',
+  '5 DECISIONS':'5가지 설계 결정',
+  'You’re helping a maintenance team explore a factory. Bring together geometry, cameras, performance, and trustworthy data.':'유지보수팀이 공장을 살펴볼 수 있도록 도와주세요. Geometry, Camera, 성능, 신뢰할 수 있는 데이터에 대한 지식을 함께 활용해 보세요.',
+  'FACTORY / PUMP P-104':'공장 / PUMP P-104',
+  'Illustrative design brief':'학습용 설계 과제',
+  'The team needs to inspect equipment, compare housings, and understand operating conditions. Choose an approach for each situation.':'팀은 설비를 점검하고, 하우징을 비교하며, 운전 상태를 파악해야 합니다. 각 상황에 맞는 방법을 선택하세요.',
+  'Good decision.':'좋은 선택입니다.',
+  'You can connect the layers.':'이제 각 요소를 연결할 수 있습니다.',
+  'You’ve completed all ten lessons and the final challenge.':'10개 강의와 종합 도전을 모두 마쳤습니다.',
+  'You’ve completed the final challenge. Explore the remaining lessons to strengthen your foundations.':'종합 도전을 마쳤습니다. 남은 강의를 학습하며 기초를 더 다져 보세요.',
+  'Keep your vocabulary growing':'핵심 용어 복습하기',
+  'Return to the learning path':'학습 과정으로 돌아가기',
+  'Try another approach.':'다른 방법을 생각해 보세요.',
+  'Isometric digital-twin illustration of a small factory with a highlighted asset, wireframe geometry and coordinate axes':'자산, Wireframe Geometry, 좌표축을 표시한 작은 공장의 Digital Twin 예시',
+  'SCENE_001 / EXPLAINED, LAYER BY LAYER':'SCENE_001 / 구성 요소별로 이해하기',
+  'ASSET + DATA':'ASSET + DATA'
+};
+
+function ui(value) {
+  const original=String(value);
+  if(getLanguage()!=='ko')return original;
+  const s=original.trim();
+  let translated=uiKorean[s];
+  if(translated===undefined){
+    const rules=[
+      [/^~(\d+) min$/,m=>`약 ${m[1]}분`],
+      [/^(\d+) min$/i,m=>`${m[1]}분`],
+      [/^(\d+) lessons mastered$/,m=>`${m[1]}개 강의 완료`],
+      [/^LESSON (\d+) OF 10$/,m=>`강의 ${m[1]} / 10`],
+      [/^LESSON (\d+) COMPLETE$/,m=>`강의 ${m[1]} 완료`],
+      [/^Question (\d+) of (\d+)$/,m=>`문제 ${m[1]} / ${m[2]}`],
+      [/^(\d+) terms? found$/,m=>`${m[1]}개 용어 검색됨`],
+      [/^(\d+) terms?$/,m=>`${m[1]}개 용어`],
+      [/^Explore in lesson (\d+)$/,m=>`강의 ${m[1]}에서 살펴보기`],
+      [/^(\d+) \/ 5 decisions understood$/,m=>`5가지 결정 중 ${m[1]}개 이해 완료`],
+      [/^DECISION (\d+)( · UNDERSTOOD ✓)?$/,m=>`설계 결정 ${m[1]}${m[2]?' · 이해 완료 ✓':''}`]
+    ];
+    for(const [pattern,format] of rules){const m=s.match(pattern);if(m){translated=format(m);break;}}
+  }
+  return translated===undefined?original:original.replace(s,translated);
+}
+
+// Translate only text and accessible labels, never markup, IDs, URLs, or code.
+function uiHtml(parts,...values){
+  const html=typeof parts==='string'?parts:parts.reduce((s,p,i)=>s+p+(i<values.length?values[i]:''),'');
+  if(getLanguage()!=='ko')return html;
+  return html.replace(/(^|>)([^<]+)(?=<|$)/g,(_,prefix,text)=>prefix+ui(text))
+    .replace(/(aria-label|placeholder)="([^"]*)"/g,(_,name,text)=>`${name}="${ui(text)}"`);
+}
+
+const capstoneKo=[
+ {question:'가까운 펌프가 더 크게 보이는 Perspective 효과 없이 두 펌프 하우징을 도면처럼 비교하려고 합니다. 어떤 Camera가 적합할까요?',options:['Field of view가 매우 넓은 Perspective camera','Orthographic camera','Normal map','더 밝은 Environment light'],answer:1,explanation:'Orthographic camera에서는 물체가 멀어져도 화면에서 작아지지 않습니다. 다만 정확한 측정을 위해서는 단위, Scale, 정렬이 올바르게 설정되어 있어야 합니다.'},
+ {question:'CAD 펌프는 매끄럽지만 브라우저의 Mesh는 면이 각져 보입니다. 무엇을 먼저 확인해야 할까요?',options:['센서 데이터 갱신 주기','물체의 Semantic ID','Tessellation 설정과 Surface normal','Telemetry가 JSON을 사용하는지 여부'],answer:2,explanation:'Tessellation은 CAD 곡면을 삼각형으로 근사합니다. 삼각형이 너무 적으면 실루엣이 달라지고, Normal이 잘못되면 Shading이 달라집니다. 둘 다 면이 각져 보이게 만들 수 있습니다.'},
+ {question:'Scene에 같은 볼트가 2,000개 있습니다. 측정 결과 Draw call을 제출하는 CPU 시간이 병목입니다. 무엇을 먼저 실험하는 것이 좋을까요?',options:['반복되는 볼트 Mesh와 Material에 Instancing 적용','모든 Texture 해상도를 두 배로 높이기','Shadow를 만드는 Light 추가','센서 샘플링 주기 높이기'],answer:0,explanation:'Instancing은 반복 Geometry를 효율적으로 제출하여 CPU의 제출 작업을 줄일 수 있습니다. 적용 후 다시 측정하세요. 삼각형, 픽셀, 메모리에 드는 비용까지 사라지는 것은 아닙니다.'},
+ {question:'펌프 P-104가 두 시간 전의 온도 측정값 때문에 빨간색으로 표시됩니다. 화면은 어떻게 표현해야 할까요?',options:['정확한 현재 온도인 것처럼 계속 표시','화면을 단순하게 만들기 위해 Timestamp 숨기기','더 광택이 나는 빨간 Material 사용','Timestamp와 오래된 데이터(Stale) 상태 표시'],answer:3,explanation:'실감 나는 이미지도 오래된 정보를 보여줄 수 있습니다. Asset ID, 단위, Timestamp, 측정 품질을 함께 유지하고 데이터가 오래되었다는 사실을 눈에 띄게 표시하세요.'},
+ {question:'유지보수팀에 Digital Twin을 인계하려고 합니다. 보기 좋은 3D 모델 외에 어떤 정보가 필수일까요?',options:['Bloom과 Motion blur 효과 추가','안정적인 Asset ID, Semantics, 좌표·단위 규칙, 신뢰할 수 있는 데이터 연결','Triangle count만 제공','펌프의 스크린샷'],answer:1,explanation:'시각 모델은 구성 요소 중 하나입니다. 유용한 Twin은 올바른 실제 자산을 의미 있고 시간 정보가 있는 데이터에 연결합니다. Geometry 교환만으로 이런 연결이 자동으로 만들어지지는 않습니다.'}
+];
+
+
+/* Small, dependency-free teaching renderers. Illustrations are not physical simulations. */
+const C = {bg:'#112827',grid:'#28433f',mint:'#a8e3bc',green:'#53b68c',amber:'#ffc76d',white:'#edf7ee',muted:'#9bb6ad',red:'#ef8e79',blue:'#8cbef0'};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const radians=x=>x*Math.PI/180;
+const fmt=n=>Math.round(n).toLocaleString();
+function rotate(p,ay=.55,ax=-.35){let [x,y,z]=p;[x,z]=[x*Math.cos(ay)+z*Math.sin(ay),-x*Math.sin(ay)+z*Math.cos(ay)];[y,z]=[y*Math.cos(ax)-z*Math.sin(ax),y*Math.sin(ax)+z*Math.cos(ax)];return [x,y,z];}
+function proj(p,w,h,o={}){const r=rotate(p,o.ay??.55,o.ax??-.35);let k=o.scale??Math.min(w,h)*.26;const depth=(o.distance??6)-r[2];if(o.perspective)k*=3.4/Math.max(.25,depth)/Math.tan(radians(o.fov??48)/2);return {x:w*.5+r[0]*k,y:h*.54-r[1]*k,z:r[2],depth};}
+function line(ctx,a,b,color,width=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+function label(ctx,text,x,y,color=C.muted,size=12){ctx.fillStyle=color;ctx.font=`${size}px system-ui, sans-serif`;ctx.fillText(text,x,y);}
+function badge(ctx,text,x,y){ctx.font='11px system-ui, sans-serif';const tw=ctx.measureText(text).width;ctx.fillStyle='#203e37';ctx.beginPath();ctx.roundRect(x,y,tw+20,25,8);ctx.fill();label(ctx,text,x+10,y+17,C.mint,11);}
+function ground(ctx,w,h,o={}){for(let i=-4;i<=4;i++){line(ctx,proj([-4,-1.1,i],w,h,o),proj([4,-1.1,i],w,h,o),C.grid);line(ctx,proj([i,-1.1,-4],w,h,o),proj([i,-1.1,4],w,h,o),C.grid);}}
+function arrow(ctx,a,b,color,text){line(ctx,a,b,color,2);const t=Math.atan2(b.y-a.y,b.x-a.x);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*Math.cos(t-.4),b.y-8*Math.sin(t-.4));ctx.lineTo(b.x-8*Math.cos(t+.4),b.y-8*Math.sin(t+.4));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(text)label(ctx,text,b.x+6,b.y-4,color);}
+const cubeVerts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+const cubeFaces=[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[0,1,5,4],[3,7,6,2]];
+function cube(ctx,w,h,o={}){const points=cubeVerts.map(p=>p.map((v,i)=>v*(o.size??.65)+(o.center?.[i]??0)));const ps=points.map(p=>proj(p,w,h,o));cubeFaces.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+ps[k].z,0)/4})).sort((a,b)=>a.z-b.z).forEach(({f,i})=>{ctx.beginPath();f.forEach((k,j)=>j?ctx.lineTo(ps[k].x,ps[k].y):ctx.moveTo(ps[k].x,ps[k].y));ctx.closePath();ctx.fillStyle=o.color??['#326b58','#68bd92','#387b63','#4a9b76','#275446','#94d4a6'][i];if(o.color){ctx.globalAlpha=.65+i*.055;}ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=o.wire?C.mint:'#b9eec02b';ctx.lineWidth=o.wire?1.2:1;ctx.stroke();if(o.wire){line(ctx,ps[f[0]],ps[f[2]],'#d1ffe770',1);}});return ps;}
+function axes(ctx,w,h,o={},origin=[0,-1.08,0]){const a=proj(origin,w,h,o);[[[origin[0]+1.5,origin[1],origin[2]],C.red,'X'],[[origin[0],origin[1]+1.5,origin[2]],C.mint,'Y'],[[origin[0],origin[1],origin[2]+1.5],C.blue,'Z']].forEach(([p,c,t])=>arrow(ctx,a,proj(p,w,h,o),c,t));}
+function base(container,title){
+  container.replaceChildren();
+  const shell=el('div','lab-shell');shell.style.cssText='border:1px solid #dce3d6;border-radius:18px;overflow:hidden;background:#fffdf7';
+  const viewport=el('div','lab-viewport');viewport.style.cssText='position:relative;background:'+C.bg;
+  const canvas=el('canvas','lab-canvas');canvas.setAttribute('aria-label',title);canvas.setAttribute('role','img');canvas.style.cssText='display:block;width:100%;height:330px;';
+  const top=el('div','lab-topline');top.style.cssText='position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px;align-items:start;color:#b8d4c8;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;pointer-events:none';const topTitle=el('span','',title);topTitle.style.cssText='max-width:75%;line-height:1.5;letter-spacing:.02em';const topStatus=el('span','',tr('Interactive lab','직접 실험'));topStatus.style.cssText='flex-shrink:0;font-size:9px;letter-spacing:0';top.append(topTitle,topStatus);
+  viewport.append(canvas,top);
+  const controls=el('div','lab-controls');controls.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:20px 22px 14px';
+  const readout=el('div','lab-readout');readout.style.cssText='padding:0 22px 16px;font-size:13px;color:#315348;line-height:1.55';readout.setAttribute('aria-live','polite');readout.setAttribute('aria-atomic','true');
+  const observation=el('p','lab-observation');observation.style.cssText='padding:16px 22px;margin:0;border-top:1px solid #e4e7dc;color:#3c5349;font-size:13px;line-height:1.65;background:#f6f8ef';
+  const reset=el('button','lab-reset',tr("↺ Reset experiment","↺ 실험 초기화"));reset.type='button';reset.style.cssText='background:none;border:0;color:#365a4b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start;font:inherit;font-size:12px;padding:4px 0';
+  shell.append(viewport,controls,readout,observation);container.append(shell);
+  const ctx=canvas.getContext('2d');let width=600,height=330;let render=()=>{};const defaults=[];const disposers=[];
+  function draw(){if(!ctx)return;const dpr=Math.min(window.devicePixelRatio||1,2);width=Math.max(280,viewport.clientWidth||600);height=width<430?290:330;canvas.style.height=height+'px';canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,width,height);render(ctx,width,height);}
+  function listen(node,event,fn){node.addEventListener(event,fn);disposers.push(()=>node.removeEventListener(event,fn));}
+  function field(text){const wrap=el('label','lab-control');wrap.style.cssText='display:flex;flex-direction:column;gap:8px;min-width:0;color:#304a40;font-size:12px;font-weight:600';const caption=el('span','',text);wrap.append(caption);controls.append(wrap);return wrap;}
+  function range(text,min,max,value,step=1,format=v=>v){const wrap=field(text);const output=el('output','',format(value));output.style.cssText='float:right;color:#698170;font-variant-numeric:tabular-nums';wrap.firstChild.append(output);const input=el('input');input.type='range';Object.assign(input,{min,max,step,value});input.setAttribute('aria-label',text);input.style.cssText='width:100%;accent-color:#2c7555;cursor:pointer';wrap.append(input);listen(input,'input',()=>{output.textContent=format(+input.value);draw();});defaults.push(()=>{input.value=value;output.textContent=format(value);});return ()=>+input.value;}
+  function select(text,options,value){const wrap=field(text);const input=el('select');input.setAttribute('aria-label',text);input.style.cssText='font:inherit;color:#294c3b;padding:8px;border:1px solid #d6dfcf;border-radius:7px;background:#fffdf7;width:100%';options.forEach(([v,t])=>{const opt=el('option','',t);opt.value=v;input.append(opt);});input.value=value;wrap.append(input);listen(input,'change',draw);defaults.push(()=>input.value=value);return ()=>input.value;}
+  function check(text,value){const wrap=field('');wrap.style.flexDirection='row';wrap.style.alignItems='center';const input=el('input');input.type='checkbox';input.checked=value;input.style.accentColor='#2c7555';wrap.replaceChildren(input,el('span','',text));listen(input,'change',draw);defaults.push(()=>input.checked=value);return ()=>input.checked;}
+  function finish(fn){render=fn;controls.append(reset);listen(reset,'click',()=>{defaults.forEach(f=>f());draw();});const ro=new ResizeObserver(draw);ro.observe(viewport);draw();return ()=>{ro.disconnect();disposers.forEach(f=>f());container.replaceChildren();};}
+  return {range,select,check,finish,readout,observation,draw,listen,controls};
+}
+
+function pipeline(container){const b=base(container,tr("From a model to an image","모델이 이미지가 되는 과정"));const stage=b.range(tr("Pipeline stage","Pipeline 단계"),0,4,0,1,v=>['Geometry','World','Camera','Raster','Image'][v]);const turn=b.range(tr("Model rotation","모델 회전"),0,90,24,1,v=>v+'°');const descriptions=[
+  ['1 · Geometry',tr("A mesh stores positions and triangle connections. These are data, not pixels.","Mesh는 위치와 Triangle의 연결 관계를 저장합니다. 이 단계의 결과는 Pixel이 아니라 데이터입니다.")],
+  ['2 · World transform',tr("A model transform places the local mesh into a shared world. The colored arrows show world axes.","Model transform은 Local 공간의 Mesh를 공통 World 공간에 배치합니다. 색깔 화살표는 World 축을 나타냅니다.")],
+  ['3 · View + projection',tr("The camera expresses the world relative to its viewpoint; projection maps it into clip coordinates, then a perspective divide and viewport map place it on screen.","카메라는 World를 자신의 시점에 대한 좌표로 표현합니다. Projection이 이를 Clip 좌표로 변환하고, Perspective divide와 Viewport 변환을 거쳐 화면에 배치합니다.")],
+  ['4 · Rasterization',tr("Triangles cover screen samples. This reduced-resolution rendering uses the same rotated, perspective-projected cube as the camera and image stages. Its enlarged pixels illustrate the sampling grid.","Triangle이 화면의 Sample을 덮습니다. 이 저해상도 Rendering은 Camera·Image 단계와 동일하게 회전하고 Perspective projection한 큐브를 사용합니다. 확대된 Pixel로 Sampling 격자를 확인하세요.")],
+  ['5 · Shading + output',tr("Shading computes surface appearance, depth testing resolves visibility, and the displayed image is assembled.","Shading은 표면의 외관을 계산하고, Depth test는 어떤 표면이 보이는지 결정합니다. 이 결과를 모아 화면에 표시할 이미지를 만듭니다.")]];
+  const rasterCanvas=el('canvas');
+  return b.finish((ctx,w,h)=>{const s=stage(),o={ay:radians(turn()),ax:-.35,scale:Math.min(w,h)*.25,perspective:s>=2};if(s!==3)ground(ctx,w,h,o);if(s<3){cube(ctx,w,h,{...o,wire:s===0,size:.9});if(s===1)axes(ctx,w,h,o);if(s===2){ctx.strokeStyle='#bde8ce77';ctx.setLineDash([5,5]);ctx.strokeRect(w*.23,h*.2,w*.54,h*.65);ctx.setLineDash([]);badge(ctx,'VIEWPORT',w*.23+8,h*.2+8);}}
+    else if(s===3){rasterCanvas.width=Math.ceil(w/12);rasterCanvas.height=Math.ceil(h/12);const rasterCtx=rasterCanvas.getContext('2d');rasterCtx.setTransform(rasterCanvas.width/w,0,0,rasterCanvas.height/h,0,0);rasterCtx.fillStyle=C.bg;rasterCtx.fillRect(0,0,w,h);ground(rasterCtx,w,h,o);cube(rasterCtx,w,h,{...o,size:.9});ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(rasterCanvas,0,0,w,h);ctx.restore();label(ctx,tr("Each enlarged square is one illustrative pixel.","확대된 사각형 하나가 Pixel 하나입니다."),22,h-18,C.muted,11);}
+    else{cube(ctx,w,h,{...o,size:.9});badge(ctx,'PUMP A-17',w*.5-40,h*.2);}
+    b.readout.textContent=descriptions[s][0]+tr(" · Rotation "," · 회전 ")+turn()+'°';b.observation.textContent=descriptions[s][1];});}
+
+function geometry(container){const b=base(container,tr("Look inside a triangle mesh","Triangle mesh 내부 살펴보기"));const segments=b.range(tr("Mesh detail","Mesh 세밀도"),4,24,12,4,v=>v+tr(" segments","개 분할"));const wire=b.check(tr("Show triangle edges","Triangle edge 표시"),true);const normals=b.check(tr("Show surface normals","Surface normal 표시"),false);const spin=b.range(tr("Rotate mesh","Mesh 회전"),0,180,30,1,v=>v+'°');
+  return b.finish((ctx,w,h)=>{const n=segments(),rings=n/2,verts=[[0,1,0]],faces=[];for(let r=1;r<rings;r++)for(let j=0;j<n;j++){const a=Math.PI*r/rings,t=2*Math.PI*j/n;verts.push([Math.sin(a)*Math.cos(t),Math.cos(a),Math.sin(a)*Math.sin(t)]);}const south=verts.length;verts.push([0,-1,0]);const at=(r,j)=>1+(r-1)*n+(j+n)%n;for(let j=0;j<n;j++){faces.push([0,at(1,j),at(1,j+1)]);for(let r=1;r<rings-1;r++){faces.push([at(r,j),at(r+1,j),at(r,j+1)],[at(r,j+1),at(r+1,j),at(r+1,j+1)]);}faces.push([at(rings-1,j),south,at(rings-1,j+1)]);}const o={ay:radians(spin()),ax:-.2,scale:Math.min(w,h)*.32};const ps=verts.map(p=>proj(p,w,h,o));faces.map(f=>({f,z:f.reduce((sum,i)=>sum+ps[i].z,0)/3})).sort((a,b)=>a.z-b.z).forEach(({f,z})=>{ctx.beginPath();f.forEach((k,j)=>j?ctx.lineTo(ps[k].x,ps[k].y):ctx.moveTo(ps[k].x,ps[k].y));ctx.closePath();const light=Math.round(35+Math.max(0,z)*28);ctx.fillStyle=`hsl(145 36% ${light}%)`;ctx.fill();ctx.strokeStyle=wire()?'#cef8d0aa':ctx.fillStyle;ctx.lineWidth=wire()?.7:1;ctx.stroke();});if(normals())faces.filter((_,i)=>i%Math.max(1,Math.floor(faces.length/25))===0).forEach(f=>{const p=[0,1,2].map(k=>f.reduce((a,i)=>a+verts[i][k],0)/3);if(rotate(p,o.ay,o.ax)[2]>.05)arrow(ctx,proj(p,w,h,o),proj(p.map(v=>v*1.26),w,h,o),C.amber);});badge(ctx,'TRIANGLE MESH',20,h-42);b.readout.textContent=`${fmt(verts.length)} ${tr('unique positions','고유 위치')} · ${fmt(faces.length)} Triangles · ${normals()?tr('Normals shown as amber arrows','주황색 화살표: Normal'):tr('Edges reveal how the surface is built','Edge로 표면의 구성을 확인하세요')}`;b.observation.textContent=tr("Increase detail and watch the silhouette become smoother. More triangles approximate curvature more closely, but increase geometry to store and process. A normal points away from a surface and helps compute its lighting; it is not extra geometry.","세밀도를 높여 Silhouette이 부드러워지는지 확인하세요. Triangle이 많을수록 곡면에 가까워지지만 저장하고 처리할 Geometry도 늘어납니다. Normal은 표면에서 바깥쪽으로 향하는 방향으로, Lighting 계산에 사용됩니다. Normal 자체가 추가 Geometry는 아닙니다.");});}
+
+function coordinates(container){const b=base(container,tr("Move an object through coordinate spaces","좌표 공간에서 물체 이동하기"));const tx=b.range(tr("Parent translation X","Parent의 X축 Translation"),-2,2,0,.1,v=>v.toFixed(1)+' m');const angle=b.range(tr("Parent rotation Y","Parent의 Y축 Rotation"),-180,180,0,5,v=>v+'°');const scale=b.range(tr("Uniform scale","Uniform scale (균일 확대)"),.5,1.8,1,.1,v=>v.toFixed(1)+'×');const child=b.check(tr("Show attached sensor","연결된 센서 표시"),true);
+  return b.finish((ctx,w,h)=>{const o={ay:.55,ax:-.3,scale:Math.min(w,h)*.20};ground(ctx,w,h,o);axes(ctx,w,h,o);const a=radians(angle()),s=scale(),center=[tx(),0,0];cube(ctx,w,h,{...o,ay:.55+a,center:rotate(center,-a,0),size:.6*s});const local=[.95,.5,0];const rotated=rotate(local.map(v=>v*s),a,0),world=[rotated[0]+tx(),rotated[1],rotated[2]];const p=proj(world,w,h,o),parent=proj(center,w,h,o);if(child()){line(ctx,parent,p,C.amber,2);ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle=C.amber;ctx.fill();label(ctx,tr("SENSOR","센서"),p.x+12,p.y+4,C.amber,11);}badge(ctx,tr("WORLD SPACE · METERS","World space · 단위 m"),20,h-42);b.readout.textContent=tr(`Sensor local: (0.95, 0.50, 0.00) m → world: (${world.map(v=>v.toFixed(2)).join(', ')}) m`,`센서 Local: (0.95, 0.50, 0.00) m → World: (${world.map(v=>v.toFixed(2)).join(', ')}) m`);b.observation.textContent=tr("The sensor is a child of the machine. Scale acts on its local position, then rotation turns it, then translation places the result in the world. Moving a parent also moves its children. This lab uses Y-up and meters; other tools may use different conventions.","센서는 기계의 Child입니다. 센서의 Local 위치에 Scale을 적용하고, Rotation으로 회전시킨 뒤, Translation으로 World에 배치합니다. Parent가 움직이면 Child도 함께 움직입니다. 이 실험은 Y-up과 미터 단위를 사용하며, 다른 도구의 좌표 규칙은 다를 수 있습니다.");});}
+
+function cameras(container){const b=base(container,tr("Compare two ways to see a scene","Scene을 보는 두 방식 비교하기"));const mode=b.select(tr("Camera projection","Camera projection 방식"),[['perspective',tr("Perspective","Perspective (원근)")],['orthographic',tr("Orthographic","Orthographic (평행)")]],'perspective');const distance=b.range(tr("Rear object distance","뒤 물체의 추가 거리"),1,5,3,.2,v=>v.toFixed(1)+tr(" m farther"," m 더 멀리"));const fov=b.range(tr("Vertical field of view","수직 Field of view (FOV)"),30,90,55,1,v=>v+'°');
+  return b.finish((ctx,w,h)=>{const persp=mode()==='perspective';const k=Math.min(w,h)*.27;const frontDepth=4,rearDepth=4+distance();const perspectiveScale=d=>k*3/(d*Math.tan(radians(fov())/2));const nearScale=persp?perspectiveScale(frontDepth):k,farScale=persp?perspectiveScale(rearDepth):k;const centerY=h*.54;[[-1,nearScale,tr("NEAR · 4.0 m","앞 · 4.0 m"),C.mint],[1,farScale,tr("FAR · ","뒤 · ")+rearDepth.toFixed(1)+' m',C.amber]].forEach(([side,s,title,color])=>{const cx=w*.5+side*w*.22;ctx.save();ctx.translate(cx-w*.5,0);cube(ctx,w,h,{ay:.4,ax:-.2,scale:s,size:.5,color});ctx.restore();label(ctx,title,cx-49,centerY+Math.max(nearScale,farScale)*.65+30,color,11);});ctx.setLineDash([4,5]);line(ctx,{x:24,y:centerY},{x:w-24,y:centerY},C.grid);ctx.setLineDash([]);const ratio=persp?frontDepth/rearDepth:1;b.readout.textContent=`${tr('Equal 1 m objects · Rear/front apparent size:','같은 1 m 물체 · 뒤/앞 화면상 크기:')} ${(ratio*100).toFixed(0)}% · ${persp?tr("FOV affects perspective magnification","FOV가 Perspective 확대율에 영향"):tr("FOV has no effect in this orthographic illustration","이 Orthographic 예시에서 FOV는 영향 없음")}`;b.observation.textContent=persp?tr("Move the rear object farther away: it appears smaller. A wider field of view fits more of the scene and makes both objects smaller on screen. Perspective resembles everyday vision.","뒤 물체를 더 멀리 옮기면 작게 보입니다. Field of view를 넓히면 더 많은 Scene이 화면에 들어오고 두 물체 모두 작아집니다. Perspective는 우리가 일상에서 보는 원근감과 비슷합니다."):tr("Change the distance: both objects keep the same apparent size. Orthographic projection removes perspective foreshortening; it is useful for comparing dimensions, plans, and engineering views.","거리를 바꿔도 두 물체의 화면상 크기는 같습니다. Orthographic projection은 거리에 따른 크기 축소를 없애므로 치수 비교, 평면도, 설계 뷰에 유용합니다.");});}
+
+function rasterization(container){const b=base(container,tr("Discover how triangles become pixels","Triangle이 Pixel이 되는 과정"));const res=b.select(tr("Pixel grid","Pixel 격자"),[['8','8 × 8'],['16','16 × 16'],['24','24 × 24'],['40','40 × 40']],'16');const aa=b.check(tr("Use 4 sample antialiasing","4 Sample Antialiasing 사용"),false);const move=b.range(tr("Triangle offset","Triangle 수평 이동"),-.12,.12,0,.01,v=>v.toFixed(2));const edges=b.check(tr("Show original triangle","원래 Triangle 윤곽 표시"),true);function inside(x,y,t){const signs=t.map((p,i)=>{const q=t[(i+1)%3];return (x-q[0])*(p[1]-q[1])-(p[0]-q[0])*(y-q[1]);});return signs.every(v=>v>=0)||signs.every(v=>v<=0);}
+  return b.finish((ctx,w,h)=>{const n=+res(),side=Math.min(w-50,h-70),x0=(w-side)/2,y0=50,cell=side/n;const t=[[.15,.15],[.87,.78],[.16,.88]].map(([x,y])=>[x+move(),y]);let pixels=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const samples=aa()?[[.25,.25],[.75,.25],[.25,.75],[.75,.75]]:[[.5,.5]];const cov=samples.reduce((s,[sx,sy])=>s+(inside((x+sx)/n,(y+sy)/n,t)?1:0),0)/samples.length;if(cov)pixels++;ctx.fillStyle=cov?`rgb(${Math.round(27+cov*141)},${Math.round(55+cov*172)},${Math.round(47+cov*141)})`:'#1b372f';ctx.fillRect(x0+x*cell,y0+y*cell,cell-.5,cell-.5);}if(edges()){ctx.beginPath();t.forEach(([x,y],i)=>i?ctx.lineTo(x0+x*side,y0+y*side):ctx.moveTo(x0+x*side,y0+y*side));ctx.closePath();ctx.strokeStyle=C.amber;ctx.lineWidth=1.5;ctx.stroke();}b.readout.textContent=tr(`${n*n} screen pixels · ${pixels} with coverage · ${aa()?'4':'1'} coverage sample${aa()?'s':''} per pixel`,`${n*n} Pixels · ${pixels}개에 Coverage 있음 · Pixel당 ${aa()?'4':'1'} Coverage Samples`);b.observation.textContent=tr("Move the whole triangle slowly to see edges step between pixels while its shape stays fixed. One center sample produces an all-or-nothing result; four samples estimate partial coverage at boundaries, smoothing the edge. This is a coverage illustration, not a full GPU renderer.","Triangle 전체를 천천히 움직여 보세요. 모양은 그대로지만 Edge가 Pixel 사이에서 계단처럼 바뀝니다. 중심 Sample 하나로 판단하면 완전히 덮임 또는 안 덮임만 표현합니다. Sample 네 개로 경계의 부분 Coverage를 추정하면 Edge가 부드러워집니다. 이 실험은 Coverage를 설명하는 예시이며 전체 GPU Renderer는 아닙니다.");});}
+
+function materials(container){const b=base(container,tr("Explore a surface, not its shape","형태는 그대로, 표면만 바꾸기"));const rough=b.range(tr("Roughness","Roughness (거칠기)"),.05,1,.35,.05,v=>v.toFixed(2));const metal=b.range(tr("Metallic","Metallic (금속성)"),0,1,0,.1,v=>v.toFixed(1));const baseColor=b.select(tr("Base color","Base color (기본색)"),[['copper',tr("Copper orange","구리빛 주황")],['jade',tr("Jade green","옥빛 초록")],['blue',tr("Ceramic blue","도자기 파랑")]],'jade');const values={copper:[.78,.36,.17],jade:[.12,.56,.34],blue:[.15,.35,.78]};
+  return b.finish((ctx,w,h)=>{const radius=Math.min(w*.25,h*.34),cx=w/2,cy=h*.55;const d=150,image=ctx.createImageData(d,d),rgb=values[baseColor()],r=rough(),m=metal();const L=[-.4,.6,.69],H=[-.22,.32,.92];for(let y=0;y<d;y++)for(let x=0;x<d;x++){const nx=(x-d/2)/(d/2),ny=-(y-d/2)/(d/2),sq=nx*nx+ny*ny,i=(y*d+x)*4;if(sq>1)continue;const nz=Math.sqrt(1-sq),nl=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]),nh=Math.max(0,nx*H[0]+ny*H[1]+nz*H[2]);const highlight=Math.pow(nh,Math.max(2,150*(1-r)*(1-r)));for(let c=0;c<3;c++){const spec=(.04*(1-m)+rgb[c]*m);const diffuse=rgb[c]*(1-m)*(.12+.66*nl);const env=rgb[c]*m*(.12+.25*Math.pow(nz,.5));const out=diffuse+env+spec*highlight*(2.2-r);image.data[i+c]=Math.round(255*Math.pow(clamp(out,0,1),1/2.2));}image.data[i+3]=255;}const off=document.createElement('canvas');off.width=off.height=d;off.getContext('2d').putImageData(image,0,0);ctx.save();ctx.shadowColor='#0007';ctx.shadowBlur=20;ctx.drawImage(off,cx-radius,cy-radius,radius*2,radius*2);ctx.restore();badge(ctx,tr("SAME GEOMETRY","같은 Geometry"),20,h-42);b.readout.textContent=`Roughness ${r.toFixed(2)} · Metallic ${m.toFixed(1)} · ${tr('Approximate appearance model','외관을 근사한 교육용 모델')}`;b.observation.textContent=tr("Low roughness makes a concentrated reflection; high roughness spreads it. In a metallic workflow, metals reflect tinted light and have little diffuse contribution. This simple renderer illustrates the controls; it is not a physically accurate PBR implementation. A metal’s appearance also depends strongly on its environment.","Roughness가 낮으면 반사가 좁게 모이고, 높으면 넓게 퍼집니다. Metallic workflow에서 금속은 색이 있는 빛을 반사하며 Diffuse 성분은 거의 없습니다. 이 단순 Renderer는 제어값의 효과를 설명하며, 물리적으로 정확한 PBR 구현은 아닙니다. 금속의 외관은 주변 환경에도 크게 좌우됩니다.");});}
+
+function lighting(container){const b=base(container,tr("Light reveals form","빛으로 형태 알아보기"));const angle=b.range(tr("Light azimuth","광원 방위각"),-90,90,-35,5,v=>v+'°');const elevation=b.range(tr("Light elevation","광원 고도각"),15,80,45,5,v=>v+'°');const ambient=b.range(tr("Indirect fill (illustration)","Indirect light (간접광 예시)"),0,1,.2,.05,v=>v.toFixed(2));const shadow=b.check(tr("Show cast shadow","Cast shadow 표시"),true);
+  return b.finish((ctx,w,h)=>{const o={ay:.45,ax:-.5,scale:Math.min(w,h)*.2};ground(ctx,w,h,o);const az=radians(angle()),e=radians(elevation()),lx=Math.sin(az)*Math.cos(e),ly=Math.sin(e),lz=Math.cos(az)*Math.cos(e);if(shadow()){const extent=1.5/Math.tan(e);const p=proj([-Math.sin(az)*extent,-1.08,-Math.cos(az)*extent],w,h,o),a=proj([0,-1.08,0],w,h,o);ctx.save();ctx.translate((a.x+p.x)/2,(a.y+p.y)/2);ctx.rotate(Math.atan2(p.y-a.y,p.x-a.x));ctx.fillStyle='#050e0bc0';ctx.beginPath();ctx.ellipse(0,0,Math.hypot(p.x-a.x,p.y-a.y)/2+30,23,0,0,Math.PI*2);ctx.fill();ctx.restore();}const ps=cubeVerts.map(p=>proj(p.map(v=>v*.7),w,h,o));const normals=[[0,0,-1],[0,0,1],[-1,0,0],[1,0,0],[0,-1,0],[0,1,0]];cubeFaces.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+ps[k].z,0)/4})).sort((a,b)=>a.z-b.z).forEach(({f,i})=>{const n=normals[i],v=clamp(Math.max(0,n[0]*lx+n[1]*ly+n[2]*lz)*.7+ambient()*.35,.04,1);ctx.beginPath();f.forEach((k,j)=>j?ctx.lineTo(ps[k].x,ps[k].y):ctx.moveTo(ps[k].x,ps[k].y));ctx.closePath();ctx.fillStyle=`rgb(${45+v*145},${65+v*170},${40+v*120})`;ctx.fill();ctx.strokeStyle='#a5ddbd55';ctx.stroke();});const lightPos=proj([lx*2.4,ly*2.4,lz*2.4],w,h,o);ctx.beginPath();ctx.arc(lightPos.x,lightPos.y,9,0,Math.PI*2);ctx.fillStyle=C.amber;ctx.fill();arrow(ctx,lightPos,proj([0,.5,0],w,h,o),'#ffc76d88');b.readout.textContent=tr(`Light height ${elevation()}° · Illustrative shadow length ${(1.5/Math.tan(e)).toFixed(2)} m for a 1.5 m height`,`광원 고도각 ${elevation()}° · 높이 1.5 m 기준 예시 그림자 길이 ${(1.5/Math.tan(e)).toFixed(2)} m`);b.observation.textContent=tr("Move the light: faces aimed toward it receive more direct light. A lower light creates a longer shadow. Indirect fill stands in for bounced/environment light, making unlit faces visible. The shadow is a schematic footprint, not a shadow-map simulation.","광원을 움직이면 광원을 향한 Face가 Direct light를 더 많이 받습니다. 광원이 낮을수록 그림자가 길어집니다. Indirect fill은 반사광·환경광을 단순하게 대신하여 직접 빛을 받지 않는 면도 보이게 합니다. 그림자는 개념 설명용 도형이며 Shadow map 시뮬레이션은 아닙니다.");});}
+
+function performance(container){const b=base(container,tr("Balance detail and a frame budget","세밀도와 Frame budget 조절하기"));const count=b.range(tr("Repeated objects","반복 배치할 물체 수"),10,1000,200,10,fmt);const lod=b.select(tr("Geometry per object","물체별 Geometry (LOD)"),[['12000',tr("High · 12,000 triangles","높음 · 12,000 Triangles")],['3000',tr("Medium · 3,000 triangles","중간 · 3,000 Triangles")],['600',tr("Low · 600 triangles","낮음 · 600 Triangles")]],'12000');const instancing=b.check(tr("Use instancing","Instancing 사용"),false);const culling=b.check(tr("Cull 60% outside the view","화면 밖 60%를 Culling"),false);
+  return b.finish((ctx,w,h)=>{const total=count(),visible=Math.round(total*(culling()?.4:1)),triangles=visible*(+lod()),calls=instancing()?1:visible;const ms=3+calls*.035+triangles/350000;const budget=16.67;const cols=Math.ceil(Math.sqrt(Math.min(visible,100)*1.8)),shown=Math.min(visible,100),rows=Math.ceil(shown/cols),cell=Math.min((w-50)/cols,130/rows);for(let i=0;i<shown;i++){const x=(w-cols*cell)/2+(i%cols)*cell,y=70+Math.floor(i/cols)*cell;ctx.fillStyle=+lod()===600?'#80b398':+lod()===3000?'#93cda5':'#b1e4b6';ctx.fillRect(x+2,y+2,cell-4,cell-4);if(+lod()>600){line(ctx,{x:x+2,y:y+2},{x:x+cell-2,y:y+cell-2},'#315545',1);}}const barY=h-75,barW=w-50;ctx.fillStyle='#29463b';ctx.fillRect(25,barY,barW,14);ctx.fillStyle=ms>budget?C.red:C.mint;ctx.fillRect(25,barY,barW*Math.min(ms/40,1),14);const target=25+barW*budget/40;line(ctx,{x:target,y:barY-9},{x:target,y:barY+21},C.amber,2);label(ctx,tr("60 fps budget: 16.7 ms","60 fps 예산: 16.7 ms"),25,barY+42,C.amber,11);label(ctx,tr("Illustrative cost: ","예시 비용: ")+ms.toFixed(1)+' ms',Math.max(25,w-207),barY-14,ms>budget?C.red:C.mint,12);b.readout.textContent=tr(`${fmt(visible)} visible objects · ${fmt(triangles)} triangles · ${fmt(calls)} draw call${calls===1?'':'s'} · Est. ${(1000/ms).toFixed(0)} fps`,`${fmt(visible)}개 표시 · ${fmt(triangles)} Triangles · ${fmt(calls)} Draw calls · 예상 ${(1000/ms).toFixed(0)} fps`);b.observation.textContent=tr("Toy cost model: 3 ms + 0.035 ms per draw call + triangles ÷ 350,000 ms. These are invented teaching costs, not hardware benchmarks. Instancing reduces draw calls for compatible repeated objects; LOD reduces geometry; culling skips invisible objects. In real applications, measure the actual CPU and GPU bottlenecks.","교육용 비용 모델: 3 ms + Draw call당 0.035 ms + Triangle 수 ÷ 350,000 ms. 임의로 정한 설명용 수치이며 하드웨어 Benchmark가 아닙니다. Instancing은 호환되는 반복 물체의 Draw call을 줄이고, LOD는 Geometry를 줄이며, Culling은 보이지 않는 물체를 건너뜁니다. 실제 앱에서는 CPU와 GPU의 병목을 측정해야 합니다.");});}
+
+function interoperability(container){const b=base(container,tr("One asset, several representations","하나의 자산, 여러 표현 방식"));const mode=b.select(tr("Representation","표현 방식"),[['cad',tr("CAD surface","CAD surface (설계 표면)")],['mesh',tr("Triangle mesh","Triangle mesh")],['points',tr("Point cloud","Point cloud (측정 점)")],['bim',tr("BIM object","BIM object (정보 객체)")]],'mesh');const meta=b.check(tr("Show attached information","포함된 정보 표시"),true);const angle=b.range(tr("Rotate asset","자산 회전"),0,180,25,5,v=>v+'°');
+  return b.finish((ctx,w,h)=>{const o={ay:radians(angle()),ax:-.3,scale:Math.min(w,h)*.23};ground(ctx,w,h,o);const type=mode();if(type==='points'){for(let f=0;f<6;f++)for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){let p=[(i/10-.5)*1.4,(j/10-.5)*1.4,.7];if(f<2)p[2]*=f===0?1:-1;else if(f<4)p=[p[2]*(f===2?1:-1),p[0],p[1]];else p=[p[0],p[2]*(f===4?1:-1),p[1]];const q=proj(p,w,h,o);ctx.beginPath();ctx.arc(q.x,q.y,1.5,0,Math.PI*2);ctx.fillStyle=q.z>0?C.mint:'#518e72';ctx.fill();}}else cube(ctx,w,h,{...o,size:.7,wire:type==='mesh',color:type==='bim'?C.amber:undefined});const info={cad:[tr("CAD · exact design representation","CAD · 정밀한 설계 표현"),tr("A CAD solid can retain analytic surfaces and design intent. A viewer commonly tessellates it into triangles for display. This cube illustration does not contain a CAD kernel.","CAD solid는 수학적으로 정의된 표면과 설계 의도를 유지할 수 있습니다. Viewer는 보통 Tessellation으로 이를 Triangle로 바꿔 표시합니다. 이 큐브 예시에는 실제 CAD kernel이 포함되어 있지 않습니다.")],mesh:[tr("MESH · vertices + triangles","Mesh · Vertex + Triangle"),tr("A triangle mesh is ready for graphics pipelines. It can carry normals, UVs, and material references, but converting a CAD design to a mesh may discard editable design features.","Triangle mesh는 Graphics pipeline에서 바로 사용하기 좋습니다. Normal, UV, Material 참조를 포함할 수 있지만, CAD 설계를 Mesh로 변환하면 편집 가능한 설계 Feature가 사라질 수 있습니다.")],points:[tr("POINT CLOUD · sampled positions","Point cloud · 측정된 위치"),tr("A scanner measures points on visible surfaces. Points alone do not specify connected surfaces or the identity of a physical asset; reconstruction and classification are separate tasks.","Scanner는 보이는 표면 위의 점을 측정합니다. 점만으로는 표면의 연결 관계나 실제 자산의 정체를 알 수 없습니다. 표면 Reconstruction과 Classification은 별도의 작업입니다.")],bim:[tr("BIM · geometry + structured meaning","BIM · Geometry + 구조화된 의미"),tr("A BIM object can carry class, identity, properties, and relationships. A good import preserves the link between visible geometry and this structured information.","BIM object는 Class, ID, 속성, 관계를 포함할 수 있습니다. 올바른 Import는 화면에 보이는 Geometry와 이러한 구조화된 정보 사이의 연결을 유지합니다.")]}[type];if(meta()){const text=type==='bim'?tr("ID: A-17 · Class: Pump · Flow: 4 L/s","ID A-17 · Pump · 유량 4 L/s"):type==='cad'?tr("Unit: m · Solid: box · 6 surfaces","단위 m · Box solid · 6개 표면"):type==='points'?tr("726 samples · no triangle connectivity","726 Samples · Triangle 연결 없음"):tr("8 positions · 12 triangles","8개 위치 · 12 Triangles");badge(ctx,text,20,h-42);}b.readout.textContent=info[0];b.observation.textContent=info[1]+tr(" No single file format automatically preserves every kind of information."," 모든 종류의 정보를 자동으로 보존하는 단일 파일 형식은 없습니다.");});}
+
+function twins(container){const b=base(container,tr("Connect the visible asset to its state","보이는 자산과 상태 연결하기"));const temperature=b.range(tr("Illustrative sensor reading","센서값 (교육용 예시)"),20,100,42,1,v=>v+' °C');const age=b.range(tr("Reading age","측정 후 경과 시간"),0,120,5,5,v=>v+' s');const source=b.select(tr("Data source","데이터 출처"),[['measured',tr("Measured (sample)","Measured (측정 예시)")],['simulated',tr("Simulated (sample)","Simulated (시뮬레이션 예시)")]],'measured');const identity=b.check(tr("Preserve asset identity","자산 ID 연결 유지"),true);
+  const legend=el('div','lab-legend');legend.style.cssText='grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;line-height:1.5;color:#40584b';const legendTitle=el('strong','',tr("Illustrative thresholds:","교육용 온도 기준:"));legend.append(legendTitle);[['#53b68c',tr("<60 °C · Normal","<60 °C · 정상")],['#d49a30',tr("60–79 °C · Warning","60–79 °C · 주의")],['#ce6f5c',tr("≥80 °C · Hot","≥80 °C · 고온")],['#7c968b',tr("Gray · Stale / unlinked","회색 · 오래됨 / 미연결")]].forEach(([color,text])=>{const item=el('span');item.style.cssText='display:inline-flex;align-items:center;gap:6px';const swatch=el('span');swatch.style.cssText='display:inline-block;width:9px;height:9px;border-radius:50%;background:'+color;item.append(swatch,el('span','',text));legend.append(item);});b.controls.append(legend);
+  return b.finish((ctx,w,h)=>{const value=temperature(),stale=age()>30,linked=identity(),isSim=source()==='simulated';const color=!linked?'#8a9d94':stale?'#7c968b':value>=80?C.red:value>=60?C.amber:C.mint;ground(ctx,w,h,{scale:Math.min(w,h)*.23});cube(ctx,w,h,{size:.8,color,scale:Math.min(w,h)*.23});badge(ctx,linked?tr("ASSET · PUMP A-17","자산 · PUMP A-17"):tr("UNLINKED GEOMETRY","연결되지 않은 Geometry"),20,h-42);const text=!linked?tr("No matching asset ID","일치하는 자산 ID 없음"):stale?tr("STALE · last known ","오래된 값 · ")+value+' °C':value+' °C · '+(isSim?tr("SIMULATED","시뮬레이션"):tr("MEASURED","측정값"));ctx.font='600 16px system-ui';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(text,w*.5,65);ctx.textAlign='left';if(linked){ctx.fillStyle=stale?C.amber:C.mint;ctx.beginPath();ctx.arc(w/2,95,4,0,Math.PI*2);ctx.fill();}b.readout.textContent=`${linked?tr("ID matched: A-17","ID 일치: A-17"):tr("ID missing: reading cannot be assigned","ID 없음: 값을 연결할 수 없음")} · ${age()} ${tr('seconds old','초 경과')} · ${stale?tr("Stale (>30 s policy)","Stale (30초 초과)"):tr("Fresh (≤30 s policy)","Fresh (30초 이하)")} · ${isSim?tr("Simulated","Simulated"):tr("Measured","Measured")} ${tr('example','예시')}`;b.observation.textContent=tr("All data and temperature thresholds here are invented teaching examples, not equipment safety limits. A temperature color is useful only when linked to the correct asset, unit, timestamp, and source. This example marks data stale after 30 seconds; real policies depend on the application. A detailed 3D model alone is not evidence that a twin’s operational data or physical model is accurate.","모든 데이터와 온도 기준은 임의의 교육용 예시이며 설비의 안전 한계가 아닙니다. 온도 색상은 올바른 자산, 단위, Timestamp, 출처와 연결되어야 의미가 있습니다. 이 예시는 30초가 지나면 Stale로 표시하지만 실제 기준은 용도마다 다릅니다. 정교한 3D 모델만으로 Digital twin의 운영 데이터나 물리 모델이 정확하다고 판단할 수는 없습니다.");});}
+
+const labs={pipeline,geometry,coordinates,cameras,rasterization,materials,lighting,performance,interoperability,twins};
+function mountLab(id,container){return (labs[id]||pipeline)(container);}
+
+
+
+
+
+
+
+let courseLessons=lessons, courseGlossary=glossary, quizResume=null;
+
+const $ = (s, p=document) => p.querySelector(s);
+const $$ = (s, p=document) => [...p.querySelectorAll(s)];
+const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='graphics-lab-progress-v1';
+let saved={answers:{},last:'pipeline',capstone:{}};
+try {const value=JSON.parse(localStorage.getItem(key));if(value && typeof value==='object') saved={...saved,...value,answers:value.answers||{},capstone:value.capstone||{}};} catch {}
+let cleanup=()=>{}, quizChoices={}, checkResults={}, menuOpen=false;
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(saved));}catch{}};
+const mastered=l=>l.quiz.every((q,i)=>saved.answers[`${l.id}-${i}`]===q.answer);
+const count=()=>courseLessons.filter(mastered).length;
+const icons={cube:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',book:'<path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2Z"/>',check:'<path d="m5 12 4 4L19 6"/>',spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.cube}</svg>`;
+const num=i=>String(i+1).padStart(2,'0');
+const capstoneEn=[
+ {question:'You need a drawing-like view to compare two pump housings without perspective making the nearer one look larger. Which camera fits?',options:['Perspective with a very wide field of view','Orthographic camera','A normal map','A brighter environment light'],answer:1,explanation:'An orthographic camera does not shrink objects with distance. Measurements still require correct units, scale, and alignment.'},
+ {question:'A CAD pump looks smooth, but its browser mesh is visibly faceted. What should you inspect first?',options:['Sensor update frequency','The object’s semantic ID','Tessellation settings and surface normals','Whether the telemetry uses JSON'],answer:2,explanation:'Tessellation approximates CAD surfaces with triangles. Too few triangles change the silhouette; incorrect normals change shading. Both can create a faceted appearance.'},
+ {question:'There are 2,000 identical bolts in the scene. CPU time spent submitting draw calls is the measured bottleneck. What is the best first experiment?',options:['Instance the repeated bolt mesh and material','Double every texture resolution','Add more shadow-casting lights','Increase the sensor sampling rate'],answer:0,explanation:'Instancing can submit repeated geometry efficiently, often reducing CPU submission work. Measure again: instancing does not eliminate triangle, pixel, or memory costs.'},
+ {question:'Pump P-104 is colored red by a temperature reading from two hours ago. What should the interface do?',options:['Show a precise current temperature anyway','Hide the timestamp to simplify the screen','Use a glossier red material','Show the timestamp and a stale-data state'],answer:3,explanation:'A convincing image can still show outdated information. Preserve the asset ID, units, timestamp, and quality of the reading, and make staleness visible.'},
+ {question:'You want to hand off a twin for maintenance. Which package of information is essential beyond a good-looking 3D model?',options:['More bloom and motion blur','Stable asset IDs, semantics, coordinate/units conventions, and trusted data connections','Only the triangle count','A screenshot of the pump'],answer:1,explanation:'The visual model is one layer. A useful twin links the intended physical assets to meaningful, time-aware data. Geometry exchange alone does not establish that connection.'}
+];
+let capstone=capstoneEn, capstoneChoices={};
+function courseBadge(){return `${count()} / ${courseLessons.length}`;}
+function shell(route){
+ document.getElementById('app').innerHTML=uiHtml`<aside class="sidebar ${menuOpen?'open':''}" aria-label="Course navigation">
+ <a class="brand" href="#home">${icon('cube',31)}<span>graphics<span class="brand-light">lab</span><small>LEARN BY EXPLORING</small></span></a>
+ <div class="course-label">THE FOUNDATIONS PATH</div>
+ <a class="side-link ${route==='home'?'active':''}" href="#home">${icon('grid')} Course overview</a>
+ <nav class="lesson-nav" aria-label="Lessons">${courseLessons.map((l,i)=>`<a href="#lesson/${l.id}/learn" class="lesson-link ${route.includes(l.id)?'active':''}" ${route.includes(l.id)?'aria-current="page"':''}><span class="lesson-number ${mastered(l)?'done':''}">${mastered(l)?icon('check',14):num(i)}</span><span>${escape(l.title)}</span></a>`).join('')}</nav>
+ <a class="side-link ${route==='capstone'?'active':''}" href="#capstone">${icon('spark')} Final challenge</a>
+ <div class="sidebar-bottom"><a class="side-link ${route==='glossary'?'active':''}" href="#glossary">${icon('book')} Visual vocabulary <span>${courseGlossary.length}</span></a><a class="side-link source-link" href="#sources">Sources & study tips ↗</a><div class="sidebar-progress"><span>Your progress <b>${courseBadge()}</b></span><div class="track"><div style="width:${count()/courseLessons.length*100}%"></div></div><small>Saved in this browser</small></div></div>
+ </aside><div class="page-shell"><header class="topbar"><button class="menu-button icon-button" id="menu-toggle" aria-label="Toggle course navigation" aria-expanded="${menuOpen}">${icon('menu')}</button><span class="breadcrumb">THE LEARNING STUDIO <span>/</span> <b>Computer graphics 101</b></span><a class="glossary-shortcut" href="#glossary">${icon('search',17)} <span>Find a term</span></a><span class="level-tag">Beginner friendly</span><button type="button" class="language-button" id="language-toggle" aria-label="${getLanguage()==='en'?'Switch to Korean':'영어로 전환'}" lang="${getLanguage()==='en'?'ko':'en'}">${getLanguage()==='en'?'한국어':'English'}</button></header><main id="main" tabindex="-1"></main><footer class="footer"><span>Graphics Lab <span>·</span> From pixels to digital twins</span><span>Explore. Predict. Understand.</span></footer></div>`;
+ $('#language-toggle').onclick=toggleLanguage;
+ $('#menu-toggle').onclick=()=>{menuOpen=!menuOpen;$('.sidebar').classList.toggle('open',menuOpen);$('#menu-toggle').setAttribute('aria-expanded',menuOpen);};
+}
+function factory(){return `<svg class="factory-scene" viewBox="0 0 600 400" role="img" aria-label="Isometric digital-twin illustration of a small factory with a highlighted asset, wireframe geometry and coordinate axes"><defs><pattern id="grid" width="34" height="20" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 -1 .5 300 30)"><path d="M34 0H0V20" fill="none" stroke="#b1c6b2" stroke-width=".6"/></pattern><linearGradient id="mint" x2="0" y2="1"><stop stop-color="#d9ecad"/><stop offset="1" stop-color="#a7cb8e"/></linearGradient></defs><rect width="600" height="400" fill="#e8eddc"/><rect x="20" y="20" width="560" height="360" fill="url(#grid)"/><path d="m80 253 227-111 216 110-225 111Z" fill="#c6d5bd"/><path d="m80 253 218 110v13L80 267Z" fill="#a9bda3"/><path d="m298 363 225-111v14L298 376Z" fill="#93ac92"/><path d="m145 238 116-58 104 52-116 59Z" fill="#d8decc"/><path d="m145 167 116-58 104 52-116 59Z" fill="#faf9eb"/><path d="m145 167 104 53v71l-104-53Z" fill="#a3b5aa"/><path d="m249 220 116-59v71l-116 59Z" fill="#6c8f7b"/><path d="m158 180 78 39v33l-78-39Z" fill="#53766a"/><path d="m168 186 0 33m17-25v33m17-24v33m17-25v33" stroke="#a4b7a7" stroke-width="3"/><path d="m272 222 28-14v44l-28 14Z" fill="#35574d"/><path d="m315 200 32-16v20l-32 16Z" fill="#b8d9b3"/><path d="m190 156 63-32 69 35-64 31Z" fill="#d1d9c2"/><path d="m190 156 68 34v10l-68-34Z" fill="#9baa95"/><path d="m258 190 64-31v10l-64 31Z" fill="#829c82"/><path d="m209 134 0-55 23-12 20 10v56l-23 12Z" fill="#b7c7ac"/><path d="m209 79 20 10 23-12-20-10Z" fill="#e5ead5"/><path d="m229 89 23-12v56l-23 12Z" fill="#738d76"/><path d="m371 256 50-25 49 25-50 25Z" fill="#eecc7a"/><path d="m371 230 50-25 49 25-50 25Z" fill="#fae2a5"/><path d="m371 230 49 25v26l-49-25Z" fill="#d49a46"/><path d="m420 255 50-25v26l-50 25Z" fill="#bc7c3f"/><path d="m388 220 33-16 32 16-33 17Z" fill="#264f40"/><path d="m388 220 32 17v12l-32-17Z" fill="#3b7055"/><path d="m420 237 33-17v12l-33 17Z" fill="#194537"/><g stroke="#397f5d" fill="none" stroke-width="1.2"><path d="m360 216 63-32 58 30v58l-64 33-57-30Z M360 216l57 29 64-31 M417 245v60 M360 275l63-33 58 30 M423 184v58" stroke-dasharray="4 4"/></g><circle cx="422" cy="207" r="7" fill="#266e4c"/><circle cx="422" cy="207" r="13" fill="none" stroke="#6d9d65" opacity=".5"/><path d="M429 202l28-40h74" fill="none" stroke="#60876b"/><rect x="444" y="129" width="109" height="36" rx="6" fill="#fffdf4"/><text x="455" y="145" fill="#254b3d" font-size="11" font-family="monospace">PUMP P-104</text><text x="455" y="158" fill="#5b7867" font-size="9" font-family="monospace">ASSET + DATA</text><g fill="none" stroke-width="2"><path d="M87 324v-42" stroke="#c28d4b"/><path d="m87 324 35 18" stroke="#3d8b66"/><path d="m87 324-35 18" stroke="#6586b6"/></g><g font-size="11" font-family="monospace"><text x="83" y="274" fill="#ac7432">Z</text><text x="128" y="347" fill="#3d8b66">X</text><text x="40" y="350" fill="#6586b6">Y</text></g><text x="31" y="42" fill="#70846e" font-size="10" font-family="monospace">SCENE_001 / EXPLAINED, LAYER BY LAYER</text></svg>`;}
+function home(){
+ const next=courseLessons.find(l=>!mastered(l));
+ const target=next?`#lesson/${saved.last && courseLessons.some(l=>l.id===saved.last&&!mastered(l))?saved.last:next.id}/learn`:'#capstone';
+ $('#main').innerHTML=uiHtml`<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> COMPUTER GRAPHICS FOR DIGITAL TWINS</div><h1>Understand the<br><em>world behind</em><br>the pixels.</h1><p>Turn unfamiliar 3D terms into things you can see, change, and explain.</p><a class="button primary" href="${target}">${count()===10?'Try the final challenge':count()>0?'Continue learning':'Start exploring'} ${icon('arrow')}</a><div class="hero-meta"><span>10 visual lessons</span><span>20 practice questions</span><span>No coding needed</span></div></div><div class="hero-art">${factory()}<div class="art-caption"><span class="live-mark"></span> ONE SCENE. MANY LAYERS. <span>Illustrative model</span></div></div></section>
+ <div class="intro-strip"><div class="intro-icon">${icon('spark',25)}</div><p><b>Build intuition before memorizing definitions.</b><br>Predict what will happen. Move a slider. Connect the result to a real digital-twin decision.</p><span class="time-estimate">~${courseLessons.reduce((s,l)=>s+l.minutes,0)} min<span>at your own pace</span></span></div>
+ <section class="path-section"><div class="section-heading"><div><div class="eyebrow">YOUR LEARNING PATH</div><h2>From a vertex to a living model.</h2></div><span class="subtle">${count() ? `${count()} lessons mastered` : 'All lessons are open to explore'}</span></div><div class="path-layout"><div class="path-list">${courseLessons.map((l,i)=>`${[0,4,7].includes(i)?`<div class="unit-label">${i===0?'01 — BUILD THE SCENE':i===4?'02 — MAKE THE IMAGE':'03 — MAKE IT USEFUL'}</div>`:''}<a class="path-row" href="#lesson/${l.id}/learn"><span class="path-number ${mastered(l)?'done':''}">${mastered(l)?icon('check'):num(i)}</span><div><h3>${escape(l.title)}</h3><p>${escape(l.summary)}</p></div><span class="path-time">${l.minutes} min</span>${icon('arrow',19)}</a>`).join('')}</div><aside class="path-aside"><div class="why-card"><span class="tiny-label">THE BIG IDEA</span><h3>A beautiful model is only the beginning.</h3><div class="layer-stack"><span>LIVE DATA & MEANING</span><span>LIGHT & MATERIALS</span><span>GEOMETRY & SPACE</span></div><p>Computer graphics turns a scene into an image. A digital twin also connects that scene to real assets and trustworthy data.</p><a href="#lesson/twins/learn">See how it comes together ${icon('arrow',16)}</a></div><div class="challenge-card"><span class="challenge-glyph">${icon('spark',27)}</span><span class="tiny-label">APPLY WHAT YOU LEARN</span><h3>Design a pump twin</h3><p>Make five practical choices about a factory scene. Get feedback on every decision.</p><a href="#capstone">Open final challenge ${icon('arrow',16)}</a></div></aside></div></section>`;
+}
+function lessonPage(id,step='learn'){
+ const l=courseLessons.find(x=>x.id===id);if(!l){location.hash='#home';return;}
+ if(!['learn','experiment','practice'].includes(step))step='learn';
+ saved.last=l.id;persist(); const idx=courseLessons.indexOf(l);
+ $('#main').innerHTML=uiHtml`<section class="lesson-heading"><a class="back-link" href="#home">← Course overview</a><div class="eyebrow">LESSON ${num(idx)} OF 10 <span>·</span> ${l.minutes} MIN <span>·</span> ${escape(l.kicker)}</div><h1>${escape(l.title)}</h1><p>${escape(l.summary)}</p></section><nav class="step-nav" aria-label="Lesson steps">${[['learn','Understand'],['experiment','Experiment'],['practice','Check understanding']].map(([s,t],i)=>`<a class="${s===step?'current':''}" href="#lesson/${l.id}/${s}" ${s===step?'aria-current="step"':''}><span>${i+1}</span>${t}</a>`).join('')}</nav><section id="lesson-content"></section>`;
+ const area=$('#lesson-content');
+ if(step==='learn'){
+ area.innerHTML=uiHtml`<div class="reading-layout"><article class="reading"><div class="objectives"><span class="tiny-label">AFTER THIS LESSON, YOU CAN…</span><ul>${l.objectives.map(o=>`<li>${icon('check',16)}${escape(o)}</li>`).join('')}</ul></div>${l.sections.map((s,i)=>`<section class="explanation"><span class="section-index">${num(i)}</span><div><h2>${escape(s.heading)}</h2><p>${escape(s.body)}</p></div></section>`).join('')}<div class="misconception"><b>A common mix-up</b><p>${escape(l.misconception)}</p></div><a class="button primary" href="#lesson/${l.id}/experiment">Try it for yourself ${icon('arrow')}</a></article><aside class="reading-aside"><div class="twin-note"><div class="tiny-label">${icon('cube',17)} IN A DIGITAL TWIN</div><p>${escape(l.twinConnection)}</p></div><div class="terms-card"><span class="tiny-label">WORDS TO KNOW</span><div class="term-chips">${l.terms.map(t=>`<a href="#glossary/${encodeURIComponent(t)}">${escape(t)}</a>`).join('')}</div></div><div class="source-mini"><span class="tiny-label">GO DEEPER</span>${(l.sourceIds||[]).map(id=>sources.find(s=>s.id===id)).filter(Boolean).map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.title)} ↗</a>`).join('')}</div></aside></div>`;
+ } else if(step==='experiment') {
+ area.innerHTML=uiHtml`<div class="experiment-header"><div><span class="tiny-label">THE INTERACTIVE LAB</span><h2>Change something. Notice what happens.</h2></div><span class="lab-tag">Hands on</span></div><div class="prediction"><span>${icon('spark',20)}</span><p><b>Before you move a control</b>${escape(l.labIntro)}</p></div><div id="lab-mount" class="lab-mount"></div><div class="lab-reflect"><div><b>Put it into words</b><p>What changed? What stayed the same? Explain the result using one of this lesson’s key terms.</p></div><a class="button primary" href="#lesson/${l.id}/practice">Check understanding ${icon('arrow')}</a></div>`;
+ cleanup=mountLab(l.id,$('#lab-mount'))||(()=>{});
+ }else renderQuiz(l,area);
+}
+function renderQuiz(l,area){
+ const held=quizResume?.id===l.id?quizResume:null; const completed=mastered(l)&&!held; const i=l.quiz.findIndex((q,i)=>saved.answers[`${l.id}-${i}`]!==q.answer); const qi=held?held.qi:(i===-1?l.quiz.length-1:i); const q=l.quiz[qi];const qkey=`${l.id}-${qi}`;
+ if(completed){const idx=courseLessons.indexOf(l);area.innerHTML=uiHtml`<div class="completion"><div class="completion-icon">${icon('check',33)}</div><div class="eyebrow">LESSON ${num(idx)} COMPLETE</div><h2>You’re building a clearer picture.</h2><p>You answered both questions correctly. You can revisit the lab or keep going.</p><div class="completion-actions"><a class="button primary" href="${idx<courseLessons.length-1?`#lesson/${courseLessons[idx+1].id}/learn`:'#capstone'}">${idx<9?'Next lesson':'Try the final challenge'} ${icon('arrow')}</a><button class="button secondary" id="review-quiz">Practice again</button></div><div class="mastery-recap">${l.quiz.map(x=>`<details><summary>${escape(x.question)}</summary><p><b>${escape(x.options[x.answer])}</b></p><p>${escape(x.explanation)}</p></details>`).join('')}</div></div>`;$('#review-quiz').onclick=()=>{l.quiz.forEach((_,j)=>{delete saved.answers[`${l.id}-${j}`];delete quizChoices[`${l.id}-${j}`];delete checkResults[`${l.id}-${j}`];});persist();render();};return;}
+ area.innerHTML=uiHtml`<div class="quiz-card" data-lesson-id="${l.id}" data-question-index="${qi}"><div class="quiz-topline"><span class="eyebrow">CHECK YOUR INTUITION</span><span>Question ${qi+1} of ${l.quiz.length}</span></div><div class="question-progress">${l.quiz.map((_,j)=>`<span class="${j<=qi?'filled':''}"></span>`).join('')}</div><h2>${escape(q.question)}</h2><div class="quiz-options" role="radiogroup" aria-label="Answer choices">${q.options.map((o,j)=>`<label class="quiz-option ${quizChoices[qkey]===j?'selected':''}"><input type="radio" name="answer" value="${j}" ${quizChoices[qkey]===j?'checked':''}><span class="option-letter">${String.fromCharCode(65+j)}</span><span>${escape(o)}</span></label>`).join('')}</div><div id="feedback" aria-live="polite"></div><div class="quiz-actions"><button class="button primary" id="check-answer" ${quizChoices[qkey]===undefined?'disabled':''}>Check answer ${icon('arrow')}</button><a href="#lesson/${l.id}/experiment">Revisit the lab</a></div><p class="quiz-footnote">No timer. No penalty. Learning happens in the feedback.</p></div>`;
+ $$('input[name="answer"]',area).forEach(el=>el.onchange=()=>{quizChoices[qkey]=Number(el.value);delete checkResults[qkey];$$('.quiz-option',area).forEach(x=>x.classList.toggle('selected',$('input',x).checked));$('#check-answer').disabled=false;$('#feedback').innerHTML='';});
+ $('#check-answer').onclick=()=>{
+ const correct=quizChoices[qkey]===q.answer;checkResults[qkey]=correct;
+ $('#feedback').innerHTML=uiHtml`<div class="feedback ${correct?'correct':'retry'}"><b>${correct?'Exactly.':'Not quite — here’s the key idea.'}</b><p>${escape(q.explanation)}</p>${correct?'':'<span>Choose another answer and try again.</span>'}</div>`;
+ if(correct){saved.answers[qkey]=q.answer;persist();$$('input[name="answer"]').forEach(el=>el.disabled=true);const b=$('#check-answer');b.innerHTML=uiHtml`${qi<l.quiz.length-1?'Next question':'Complete lesson'} ${icon('arrow')}`;b.onclick=()=>{render();$('#main').focus({preventScroll:true});};}
+ };
+ if(held&&held.checked)$('#check-answer').onclick();
+}
+function glossaryPage(query=''){
+ $('#main').innerHTML=uiHtml`<section class="page-heading"><div class="eyebrow">YOUR FIELD GUIDE</div><h1>Learn the language.</h1><p>Plain-English definitions, connected to the lessons where you can see them in action.</p></section><div class="glossary-search">${icon('search',23)}<input id="term-search" type="search" value="${escape(query)}" placeholder="Search a term, like mesh, PBR, or OpenUSD…" aria-label="Search glossary"><span>${courseGlossary.length} terms</span></div><div class="glossary-count" id="match-count" aria-live="polite"></div><div class="glossary-grid" id="glossary-results"></div>`;
+ const show=()=>{const q=$('#term-search').value.toLowerCase().trim();const entries=[...courseGlossary].sort((a,b)=>a.term.localeCompare(b.term)).filter(g=>!q||[g.term,g.definition,g.aliases,glossary.find(x=>x.term===g.term)?.definition,glossaryKo.find(x=>x.term===g.term)?.definition,glossaryKo.find(x=>x.term===g.term)?.aliases].join(' ').toLowerCase().includes(q));$('#match-count').textContent=ui(`${entries.length} ${entries.length===1?'term':'terms'}${q?' found':''}`);$('#glossary-results').innerHTML=uiHtml(entries.length?entries.map(g=>`<article class="definition"><h2>${escape(g.term)}</h2><p>${escape(g.definition)}</p><a href="#lesson/${g.lessonId}/learn">Explore in lesson ${num(courseLessons.findIndex(l=>l.id===g.lessonId))} ${icon('arrow',15)}</a></article>`).join(''):'<div class="empty-state"><h2>No matching terms yet.</h2><p>Try a shorter word, a full term, or a related idea.</p></div>');};$('#term-search').oninput=show;show();
+}
+function sourcesPage(){
+ $('#main').innerHTML=uiHtml`<section class="page-heading"><div class="eyebrow">KEEP EXPLORING</div><h1>A solid foundation.<br>A path to go deeper.</h1><p>This course introduces ideas visually. The sources below provide the specifications and technical detail behind them.</p></section><div class="study-tips"><div><b>01 / Predict first</b><p>Before touching a slider, say what you think will change.</p></div><div><b>02 / Change one thing</b><p>Keep other controls steady so you can see cause and effect.</p></div><div><b>03 / Explain it aloud</b><p>Use one new term to explain a decision in a digital twin.</p></div></div><section class="source-list">${sources.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener"><span><b>${escape(s.title)}</b><small>${escape(new URL(s.url).hostname)}</small></span>↗</a>`).join('')}</section><div class="scope-note"><h2>How to read the experiments</h2><p>The labs are teaching models. They simplify rendering, materials, and performance so one concept is easy to see. Estimated frame budgets are not device benchmarks. Twin telemetry is simulated; no real assets or sensors are connected.</p><p>Progress is stored only in this browser. It does not sync across devices. This independent learning resource is not affiliated with Khan Academy or Brilliant.</p><button class="text-button" id="reset-progress">Reset saved learning progress</button><div id="reset-confirm"></div></div>`;
+ $('#reset-progress').onclick=()=>{$('#reset-confirm').innerHTML=uiHtml('<p>Clear all lesson and challenge answers in this browser?</p><button class="button secondary" id="confirm-reset">Clear progress</button> <button class="button secondary" id="cancel-reset">Keep progress</button>');$('#confirm-reset').onclick=()=>{saved={answers:{},last:'pipeline',capstone:{}};quizChoices={};capstoneChoices={};persist();render();};$('#cancel-reset').onclick=()=>$('#reset-confirm').innerHTML='';};
+}
+function capstonePage(){
+ const solved=capstone.filter((q,i)=>saved.capstone[i]===q.answer).length;
+ $('#main').innerHTML=uiHtml`<section class="page-heading"><div class="eyebrow">THE FINAL CHALLENGE <span>·</span> 5 DECISIONS</div><h1>Design a pump twin.</h1><p>You’re helping a maintenance team explore a factory. Bring together geometry, cameras, performance, and trustworthy data.</p></section><div class="capstone-context"><div class="asset-chip">${icon('cube',30)}<span>FACTORY / PUMP P-104<small>Illustrative design brief</small></span></div><p>The team needs to inspect equipment, compare housings, and understand operating conditions. Choose an approach for each situation.</p><b>${solved} / 5 decisions understood</b></div><div class="capstone-questions">${capstone.map((q,i)=>`<article class="cap-question" id="cap-${i}"><span class="eyebrow">DECISION ${num(i)} ${saved.capstone[i]===q.answer?'· UNDERSTOOD ✓':''}</span><h2>${escape(q.question)}</h2><div class="cap-options">${q.options.map((o,j)=>`<button class="cap-option ${saved.capstone[i]===j?'right':''} ${capstoneChoices[i]===j?'chosen':''}" data-q="${i}" data-a="${j}">${String.fromCharCode(65+j)}<span>${escape(o)}</span></button>`).join('')}</div><div class="cap-feedback" aria-live="polite">${saved.capstone[i]===q.answer?`<div class="feedback correct"><b>Good decision.</b><p>${escape(q.explanation)}</p></div>`:capstoneChoices[i]!==undefined?`<div class="feedback retry"><b>Try another approach.</b><p>${escape(q.explanation)}</p></div>`:''}</div></article>`).join('')}</div><div id="cap-finish">${solved===5?`<div class="completion"><div class="completion-icon">${icon('spark',32)}</div><h2>You can connect the layers.</h2><p>${count()===10?'You’ve completed all ten lessons and the final challenge.':'You’ve completed the final challenge. Explore the remaining lessons to strengthen your foundations.'}</p><a href="#${count()===10?'glossary':'home'}" class="button primary">${count()===10?'Keep your vocabulary growing':'Return to the learning path'} ${icon('arrow')}</a></div>`:''}</div>`;
+ $$('.cap-option').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.q),a=Number(b.dataset.a),q=capstone[i];capstoneChoices[i]=a;if(a===q.answer){saved.capstone[i]=a;persist();const y=scrollY;capstonePage();const heading=$('#cap-'+i+' h2');heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,y);}else{$(`#cap-${i} .cap-feedback`).innerHTML=uiHtml`<div class="feedback retry"><b>Try another approach.</b><p>${escape(q.explanation)}</p></div>`;}});
+}
+function toggleLanguage(){
+ const y=scrollY;
+ const query=$('#term-search')?.value;
+ const card=$('.quiz-card');
+ if(card){const id=card.dataset.lessonId,qi=Number(card.dataset.questionIndex);quizResume={id,qi,checked:checkResults[`${id}-${qi}`]!==undefined};}
+ const controls=$$('#lab-mount input, #lab-mount select').map(input=>({value:input.value,checked:input.checked}));
+ setLanguage(getLanguage()==='en'?'ko':'en');
+ render();
+ if(query!==undefined){$('#term-search').value=query;$('#term-search').oninput();}
+ $$('#lab-mount input, #lab-mount select').forEach((input,i)=>{if(controls[i]){input.value=controls[i].value;if(input.type==='checkbox')input.checked=controls[i].checked;input.dispatchEvent(new Event(input.type==='range'?'input':'change',{bubbles:true}));}});
+ $('#language-toggle').focus({preventScroll:true});
+ scrollTo(0,y);
+}
+function render(){
+ courseLessons=getLanguage()==='ko'?lessonsKo:lessons;
+ courseGlossary=getLanguage()==='ko'?glossaryKo:glossary;
+ capstone=getLanguage()==='ko'?capstoneKo:capstoneEn;
+ document.documentElement.lang=getLanguage();
+ document.querySelector('meta[name=description]').content=tr('Learn computer graphics for digital twins through ten interactive visual lessons, experiments, and practice challenges.','10개의 시각적 강의와 직접 해 보는 실험, 연습 문제로 디지털 트윈을 위한 컴퓨터 그래픽스를 배워 보세요.');
+ const skip=document.querySelector('.skip-link');if(skip)skip.textContent=tr('Skip to content','본문으로 이동');
+ cleanup();cleanup=()=>{};menuOpen=false;
+ const [route='home',id,step]=location.hash.slice(1).split('/');shell([route,id].filter(Boolean).join('/'));
+ if(route==='lesson')lessonPage(id,step);else if(route==='glossary')glossaryPage(id?decodeURIComponent(id):'');else if(route==='sources')sourcesPage();else if(route==='capstone')capstonePage();else home();
+ const l=courseLessons.find(l=>l.id===id);document.title=`${ui(route==='lesson'&&l?l.title:route==='glossary'?'Visual vocabulary':route==='capstone'?'Design a pump twin':'From pixels to digital twins')} · Graphics Lab`;
+ quizResume=null;
+}
+window.addEventListener('hashchange',()=>{render();scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true});});
+render();
+
+</script>
+</body>
+</html>

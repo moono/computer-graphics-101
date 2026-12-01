@@ -1,0 +1,11 @@
+services:
+  graphics-lab:
+    build: .
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8080}:80"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
