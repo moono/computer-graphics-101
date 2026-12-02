@@ -2,7 +2,9 @@
 
 The course runs as one Nginx container. It serves `index.html` at `/`; lesson
 navigation uses URL fragments such as `/#lesson/pipeline/learn`. There is no
-backend, database, build toolchain, or Docker volume to configure.
+backend, database, build toolchain, or Docker volume to configure. The intermediate
+course is served at `/intermediate/`, with direct links such as
+`/intermediate/#chapter/transforms`. Both courses are copied into the same image.
 
 These instructions target Ubuntu Server 22.04, 24.04, or 26.04 LTS with `sudo`
 access. They use Docker Engine and the `docker compose` plugin. The application
@@ -113,6 +115,8 @@ sudo docker compose ps
 The Dockerfile follows the official `nginx:stable-alpine` tag. `build --pull`
 refreshes that base image. Both page edits and Nginx configuration changes need
 a rebuild; a container restart alone does not include changed files.
+This also applies when adding the intermediate course to an existing deployment:
+pull the changes, rebuild, and recreate the service using the commands above.
 
 Useful commands, run from the repository directory:
 

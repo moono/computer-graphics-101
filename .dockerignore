@@ -2,3 +2,8 @@
 !Dockerfile
 !nginx.conf
 !index.html
+!intermediate/
+!intermediate/**
+**/__pycache__/
+**/*.pyc
+**/*.ppm
